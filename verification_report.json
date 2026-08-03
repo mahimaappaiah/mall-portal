@@ -1,0 +1,160 @@
+{
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "endpoint": "/api/auth/register",
+      "method": "POST",
+      "requestBody": "{\"name\":\"Demonstration User\",\"phone_number\":\"+15559997823\"}",
+      "responseStatus": 201,
+      "expectedStatus": 201,
+      "sampleResponse": "{\"success\":true,\"user\":{\"id\":17,\"phone_number\":\"+15559997823\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detected\":\"2nd\",\"created_at...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/auth/register (Duplicate)",
+      "method": "POST",
+      "requestBody": "{\"phone_number\":\"+15559997823\"}",
+      "responseStatus": 409,
+      "expectedStatus": 409,
+      "sampleResponse": "{\"success\":false,\"error\":\"User with this phone_number already exists\"}...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/auth/verify",
+      "method": "POST",
+      "requestBody": "{\"phone_number\":\"+15559997823\"}",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"success\":true,\"is_returning\":true,\"user\":{\"id\":17,\"phone_number\":\"+15559997823\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detecte...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/categories",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "\n    <!DOCTYPE html>\n    <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-sca",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/brands (No JWT Auth)",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 302,
+      "expectedStatus": 302,
+      "sampleResponse": "Redirected to /portal",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/brands (Authenticated)",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"brands\":[{\"id\":8,\"name\":\"Nike\",\"category\":\"clothing\",\"subcategories\":[\"shoes\",\"hoodies\",\"shirts\"],\"floor\":\"Ground\",\"tier_priority\":1,\"package_weight...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/brands/:id (Starbucks)",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"brand\":{\"id\":1,\"name\":\"Starbucks\",\"category\":\"food\",\"subcategories\":[\"coffee\",\"brunch\"],\"tier_priority\":1,\"floor\":\"Ground\",\"active_offer\":\"Buy 1 Ice...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/brands/999 (Invalid Brand)",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 404,
+      "expectedStatus": 404,
+      "sampleResponse": "{\"success\":false,\"error\":\"Brand not found\"}...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/brands/:id/qr",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "PNG Image (3578 bytes)",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/orders",
+      "method": "POST",
+      "requestBody": "{\"brand_id\":5,\"item_name\":\"Hoodie\",\"quantity\":1}",
+      "responseStatus": 201,
+      "expectedStatus": 201,
+      "sampleResponse": "{\"success\":true,\"order_id\":8,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/5/qr?user_phone=%2B15559997823&type=order&item_name=H...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "requestBody": "{\"brand_id\":3,\"guest_count\":4}",
+      "responseStatus": 201,
+      "expectedStatus": 201,
+      "sampleResponse": "{\"success\":true,\"reservation_id\":5,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/3/qr?user_phone=%2B15559997823&type=reservation...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/tenant/inventory/update",
+      "method": "POST",
+      "requestBody": "{\"brand_id\":5,\"size\":\"XL\",\"quantity\":30}",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"success\":true,\"updated_item\":{\"brand_id\":5,\"brand_name\":\"Zara\",\"categoryKey\":\"hoodie\",\"size\":\"XL\",\"quantity\":30,\"items_available\":{\"pants\":{\"30\":4,\"...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/tenant/orders",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"orders\":[{\"id\":8,\"brand_id\":5,\"user_phone\":\"+15559997823\",\"user_name\":\"Demonstration User\",\"item_name\":\"Hoodie\",\"quantity\":1,\"instructions\":\"Gift wr...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/dashboard/mall",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"total_connected\":17,\"total_footfall_today\":53,\"floor_distribution\":{\"Ground\":8,\"1st\":3,\"2nd\":3,\"3rd\":0},\"revenue_today\":250,\"top_trending\":[{\"name\":...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/dashboard/store/:id (Zara)",
+      "method": "GET",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"brand_stats\":{\"total_orders\":6,\"total_reservations\":0,\"conversion_rate\":18.5,\"peak_hour\":\"2:00 PM - 3:00 PM\"}}...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/user/data (GDPR Purge)",
+      "method": "DELETE",
+      "requestBody": "{\"phone_number\":\"+15559997823\"}",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"success\":true,\"message\":\"All personal data purged per GDPR\"}...",
+      "result": "PASS"
+    },
+    {
+      "endpoint": "/api/admin/backup",
+      "method": "POST",
+      "requestBody": "None",
+      "responseStatus": 200,
+      "expectedStatus": 200,
+      "sampleResponse": "{\"success\":true,\"backup_url\":\"http://localhost:3000/public/backups/backup-2026-08-03T07-37-27-496Z.json\",\"timestamp\":\"2026-08-03T07-37-27-496Z\"}...",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int           @id @default(autoincrement())
+  phone_number   String        @unique
+  name           String?
+  email          String?
+  floor_detected String?
+  created_at     DateTime      @default(now())
+  updated_at     DateTime      @updatedAt
+  preferences    Preference[]
+  orders         Order[]
+  reservations   Reservation[]
+}
+
+model Preference {
+  id           Int      @id @default(autoincrement())
+  user_id      Int
+  category     String   // food, clothing, accessories
+  subcategory  String?  // brunch, hoodie, watches, etc.
+  garment_type String?  // hoodie, shirt, shoes, etc.
+  size         String?  // S, M, L, XL, 7.5, etc.
+  created_at   DateTime @default(now())
+  user         User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model Brand {
+  id              Int           @id @default(autoincrement())
+  name            String
+  category        String        // food, clothing, accessories
+  subcategories   String[]      // e.g., ["brunch", "coffee"] for food
+  tier_priority   Int           // 1=Platinum, 2=Gold, 3=Silver, 4=Basic
+  floor           String        // Ground, 1st, 2nd, 3rd
+  active_offer    String?
+  description     String?
+  open_hours      String?
+  webhook_url     String?
+  external_url    String?       // For QR handoff fallback
+  is_integrated   Boolean       @default(false)
+  items_available Json?         // { "hoodie": { "S": 3, "M": 0 }, "shoes": { "7": 2 } }
+  trending_score  Float         @default(0)
+  package_weight  Float         @default(0.25)
+  created_at      DateTime      @default(now())
+  orders          Order[]
+  reservations    Reservation[]
+  activity_logs   ActivityLog[]
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  brand_id     Int
+  user_phone   String
+  user_name    String?
+  item_name    String
+  quantity     Int
+  instructions String?
+  status       String   @default("pending")
+  created_at   DateTime @default(now())
+  brand        Brand    @relation(fields: [brand_id], references: [id], onDelete: Cascade)
+  user         User?    @relation(fields: [user_phone], references: [phone_number])
+}
+
+model Reservation {
+  id             Int      @id @default(autoincrement())
+  brand_id       Int
+  user_phone     String
+  user_name      String?
+  guest_count    Int
+  preferred_time String
+  preferred_date String
+  status         String   @default("pending")
+  created_at     DateTime @default(now())
+  brand          Brand    @relation(fields: [brand_id], references: [id], onDelete: Cascade)
+  user           User?    @relation(fields: [user_phone], references: [phone_number])
+}
+
+model ActivityLog {
+  id         Int      @id @default(autoincrement())
+  brand_id   Int?
+  event_type String   // checkin, order, reservation, view, probe
+  user_phone String?
+  metadata   Json?
+  created_at DateTime @default(now())
+  brand      Brand?   @relation(fields: [brand_id], references: [id], onDelete: Cascade)
+}
