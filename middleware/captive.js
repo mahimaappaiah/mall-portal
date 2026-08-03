@@ -28,6 +28,8 @@ function captiveGatewayMiddleware(prisma) {
       path === '/discovery' ||
       path === '/' ||
       path === '/health' ||
+      path === '/admin' ||
+      path === '/dashboard' ||
       (path.startsWith('/api/brands/') && path.endsWith('/qr')) ||
       path.startsWith('/public/');
 
