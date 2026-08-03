@@ -1290,6 +1290,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           --text-sub: #64748B;
           --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
           --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+          --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
         * { box-sizing: border-box; }
@@ -1324,6 +1325,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           align-items: center;
           gap: 12px;
           width: 240px;
+          cursor: pointer;
         }
 
         .logo-badge {
@@ -1360,6 +1362,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
         .search-wrapper {
           position: relative;
           width: 440px;
+          cursor: pointer;
         }
 
         .search-input {
@@ -1420,7 +1423,11 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           display: flex;
           align-items: center;
           gap: 6px;
+          cursor: pointer;
+          transition: border-color 0.2s;
         }
+
+        .date-pill:hover { border-color: var(--primary-red); }
 
         .btn-download-report {
           background: var(--primary-red);
@@ -1456,7 +1463,10 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           position: relative;
           color: var(--text-main);
           font-size: 15px;
+          transition: border-color 0.2s;
         }
+
+        .icon-btn:hover { border-color: var(--primary-red); }
 
         .notif-badge {
           position: absolute;
@@ -1481,7 +1491,10 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           font-weight: 700;
           font-size: 13px;
           cursor: pointer;
+          transition: transform 0.2s;
         }
+
+        .avatar-pill:hover { transform: scale(1.05); }
 
         /* Layout Body */
         .app-body {
@@ -1560,6 +1573,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           font-size: 13px;
           font-weight: 500;
           transition: all 0.15s;
+          cursor: pointer;
         }
 
         .menu-link:hover {
@@ -1601,6 +1615,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           gap: 12px;
           padding-top: 16px;
           border-top: 1px solid var(--border);
+          cursor: pointer;
         }
 
         .profile-avatar {
@@ -1750,11 +1765,13 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           gap: 14px;
           box-shadow: var(--shadow-sm);
           transition: transform 0.2s, box-shadow 0.2s;
+          cursor: pointer;
         }
 
         .stat-card:hover {
           transform: translateY(-2px);
           box-shadow: var(--shadow-md);
+          border-color: var(--primary-red);
         }
 
         .stat-icon-wrapper {
@@ -1774,9 +1791,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
         .icon-customers { background: #FFF7ED; color: #F97316; }
         .icon-feedback { background: #FEF3C7; color: #D97706; }
 
-        .stat-info {
-          flex: 1;
-        }
+        .stat-info { flex: 1; }
 
         .stat-lbl {
           font-size: 11px;
@@ -1863,6 +1878,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           color: var(--text-main);
           background: #FFFFFF;
           outline: none;
+          cursor: pointer;
         }
 
         .products-grid {
@@ -1879,6 +1895,14 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           display: flex;
           gap: 12px;
           align-items: center;
+          cursor: pointer;
+          transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .product-card:hover {
+          transform: translateY(-2px);
+          border-color: var(--primary-red);
+          background: #FFFFFF;
         }
 
         .product-thumb {
@@ -1987,13 +2011,167 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           color: white;
           border-color: var(--primary-red);
         }
+
+        /* Universal Interactive Modal System */
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          background: rgba(15, 23, 42, 0.6);
+          backdrop-filter: blur(6px);
+          z-index: 100;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .modal-box {
+          background: #FFFFFF;
+          border-radius: 20px;
+          width: 90%;
+          max-width: 680px;
+          max-height: 85vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: var(--shadow-lg);
+          transform: translateY(20px) scale(0.95);
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          overflow: hidden;
+        }
+
+        .modal-overlay.active .modal-box {
+          transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+          padding: 20px 24px;
+          border-bottom: 1px solid var(--border);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: #FAFAFA;
+        }
+
+        .modal-title-wrap {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .modal-icon {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          background: var(--primary-red-light);
+          color: var(--primary-red);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+        }
+
+        .modal-title {
+          font-size: 17px;
+          font-weight: 800;
+          color: var(--text-main);
+          margin: 0;
+        }
+
+        .modal-subtitle {
+          font-size: 12px;
+          color: var(--text-sub);
+          margin-top: 2px;
+        }
+
+        .modal-close {
+          background: transparent;
+          border: none;
+          font-size: 20px;
+          color: var(--text-sub);
+          cursor: pointer;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.2s;
+        }
+
+        .modal-close:hover { background: #E2E8F0; color: var(--text-main); }
+
+        .modal-body {
+          padding: 24px;
+          overflow-y: auto;
+          flex: 1;
+          font-size: 13px;
+        }
+
+        .modal-footer {
+          padding: 16px 24px;
+          border-top: 1px solid var(--border);
+          display: flex;
+          justify-content: flex-end;
+          gap: 12px;
+          background: #FAFAFA;
+        }
+
+        .btn-modal-primary {
+          background: var(--primary-red);
+          color: white;
+          border: none;
+          padding: 9px 18px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .btn-modal-secondary {
+          background: #FFFFFF;
+          color: var(--text-main);
+          border: 1px solid var(--border);
+          padding: 9px 18px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .mini-stat-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+
+        .mini-stat-card {
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          text-align: center;
+        }
+
+        .mini-stat-val { font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .mini-stat-lbl { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
       </style>
     </head>
     <body>
 
       <!-- Top Header Navbar -->
       <header class="top-navbar">
-        <div class="brand-header">
+        <div class="brand-header" onclick="openOverviewModal()">
           <div class="logo-badge">⚡</div>
           <div>
             <div class="brand-name">AXIONIX</div>
@@ -2001,19 +2179,19 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           </div>
         </div>
 
-        <div class="search-wrapper">
+        <div class="search-wrapper" onclick="openSearchModal()">
           <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" placeholder="Search orders, inventory, or customers...">
+          <input type="text" class="search-input" placeholder="Search stores, users, orders, telemetry..." readonly>
           <span class="cmd-k">⌘K</span>
         </div>
 
         <div class="top-right-actions">
-          <div class="date-pill" id="datePill">📅 Today (Aug 3, 2026)</div>
+          <div class="date-pill" id="datePill" onclick="openDateModal()">📅 Today (Aug 3, 2026)</div>
           <button class="btn-download-report" onclick="downloadReport()">📥 Download Report</button>
-          <div class="icon-btn" onclick="alert('3 Active System Alerts: 1. Live POS connection active. 2. Zara inventory sync complete. 3. Daily report generated.')">
+          <div class="icon-btn" onclick="openNotificationsModal()">
             🔔 <span class="notif-badge"></span>
           </div>
-          <div class="avatar-pill" title="Mahima Appaiah (Store Manager)">MA</div>
+          <div class="avatar-pill" title="Mahima Appaiah (Store Manager)" onclick="openProfileModal()">MA</div>
         </div>
       </header>
 
@@ -2025,71 +2203,71 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           <div>
             <div class="branch-selector">
               <span class="selector-label">ACTIVE BRANCH</span>
-              <select class="branch-select">
-                <option selected>AXIONIX - Phoenix Marketcity Flagship</option>
-                <option>AXIONIX - Lulu Mall Grand</option>
-                <option>AXIONIX - Shopper Stop Galleria</option>
+              <select class="branch-select" onchange="switchBranch(this.value)">
+                <option value="Phoenix Marketcity Flagship" selected>AXIONIX - Phoenix Marketcity Flagship</option>
+                <option value="Lulu Mall Grand">AXIONIX - Lulu Mall Grand</option>
+                <option value="Shopper Stop Galleria">AXIONIX - Shopper Stop Galleria</option>
               </select>
             </div>
 
             <span class="nav-group-label">MAIN NAVIGATION</span>
             <ul class="sidebar-menu">
               <li class="menu-item">
-                <a href="#" class="menu-link active">
+                <a class="menu-link active" onclick="setActiveNav(this); openAnalyticsModal()">
                   <div class="link-left"><span class="menu-icon">📊</span> Dashboard</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openOrdersModal()">
                   <div class="link-left"><span class="menu-icon">🛒</span> Orders</div>
                   <span class="tag-pill tag-new">7 NEW</span>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openUsersModal()">
                   <div class="link-left"><span class="menu-icon">👥</span> Customers</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openInventoryModal()">
                   <div class="link-left"><span class="menu-icon">📦</span> Inventory</div>
                   <span class="tag-pill tag-low">LOW</span>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openFeedbackModal()">
                   <div class="link-left"><span class="menu-icon">⭐</span> Customer Feedback</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openReturnsModal()">
                   <div class="link-left"><span class="menu-icon">🔄</span> Return Product</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openCouponsModal()">
                   <div class="link-left"><span class="menu-icon">🎟️</span> Coupons</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openAnalyticsModal()">
                   <div class="link-left"><span class="menu-icon">📈</span> Analytics</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openReportsModal()">
                   <div class="link-left"><span class="menu-icon">📄</span> Reports</div>
                 </a>
               </li>
               <li class="menu-item">
-                <a href="#" class="menu-link">
+                <a class="menu-link" onclick="setActiveNav(this); openSettingsModal()">
                   <div class="link-left"><span class="menu-icon">❓</span> Help Center</div>
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="profile-widget">
+          <div class="profile-widget" onclick="openProfileModal()">
             <div class="profile-avatar">MA</div>
             <div>
               <div class="profile-name">Mahima Appaiah</div>
@@ -2110,29 +2288,29 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   <span class="banner-tag">ACTIVE STORE BRANCH</span>
                   <span class="pos-online-pill">LIVE POS ONLINE</span>
                 </div>
-                <h2 class="branch-title">Phoenix Marketcity - Malad West Flagship</h2>
+                <h2 class="branch-title" id="activeBranchTitle">Phoenix Marketcity - Malad West Flagship</h2>
               </div>
             </div>
 
             <div class="banner-right">
               <div class="footfall-info">
-                Total Store Footfall Today: <strong>14,280 visitors</strong>
+                Total Store Footfall Today: <strong id="footfallCount">14,280 visitors</strong>
               </div>
-              <button class="btn-live-analytics" onclick="fetchLiveStoreData()">Live Analytics</button>
+              <button class="btn-live-analytics" onclick="openOverviewModal()">Live Analytics</button>
             </div>
           </div>
 
           <!-- 5 Stat Cards Row -->
           <div class="stat-cards-grid">
-            <div class="stat-card">
+            <div class="stat-card" onclick="openOrdersModal()">
               <div class="stat-icon-wrapper icon-sales">📈</div>
               <div class="stat-info">
-                <div class="stat-lbl">Sales</div>
+                <div class="stat-lbl">Sales Today</div>
                 <div class="stat-num">₹14,07,910</div>
               </div>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" onclick="openOrdersModal()">
               <div class="stat-icon-wrapper icon-orders">🛍️</div>
               <div class="stat-info">
                 <div class="stat-lbl">Orders</div>
@@ -2140,7 +2318,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
               </div>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" onclick="openInventoryModal()">
               <div class="stat-icon-wrapper icon-products">📦</div>
               <div class="stat-info">
                 <div class="stat-lbl">Products</div>
@@ -2148,15 +2326,15 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
               </div>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" onclick="openUsersModal()">
               <div class="stat-icon-wrapper icon-customers">👥</div>
               <div class="stat-info">
                 <div class="stat-lbl">Customers</div>
-                <div class="stat-num">14</div>
+                <div class="stat-num">1,428</div>
               </div>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" onclick="openFeedbackModal()">
               <div class="stat-icon-wrapper icon-feedback">⭐</div>
               <div class="stat-info">
                 <div class="stat-lbl">Overall Feedback</div>
@@ -2176,9 +2354,9 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   <span class="card-sub">Monthly breakdown of sales, orders, and returns</span>
                 </div>
                 <div class="chart-legend">
-                  <div class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span> Orders</div>
-                  <div class="legend-item"><span class="legend-dot" style="background:#10B981;"></span> Sales</div>
-                  <div class="legend-item"><span class="legend-dot" style="background:#F43F5E;"></span> Returns</div>
+                  <div class="legend-item" style="cursor:pointer;" onclick="openOrdersModal()"><span class="legend-dot" style="background:#2563EB;"></span> Orders</div>
+                  <div class="legend-item" style="cursor:pointer;" onclick="openAnalyticsModal()"><span class="legend-dot" style="background:#10B981;"></span> Sales</div>
+                  <div class="legend-item" style="cursor:pointer;" onclick="openReturnsModal()"><span class="legend-dot" style="background:#F43F5E;"></span> Returns</div>
                 </div>
               </div>
 
@@ -2193,7 +2371,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                 <div class="card-title-group">
                   <h3>Top Sales Products</h3>
                 </div>
-                <select class="month-select">
+                <select class="month-select" onchange="alert('Filter updated for ' + this.value)">
                   <option>August 2026</option>
                   <option>July 2026</option>
                   <option>June 2026</option>
@@ -2201,8 +2379,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
               </div>
 
               <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('Nike Air Max 270', '₹14,500', 'VIP 15%', '👟', 'Nike Store (Ground Floor)', '34 in stock')">
                   <div class="product-thumb">👟</div>
                   <div class="product-details">
                     <div class="product-name">Nike Air Max 270</div>
@@ -2211,8 +2388,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   </div>
                 </div>
 
-                <!-- Product 2 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('Rolex Submariner Watch', '₹9,85,000', 'Flagship Off 10%', '⌚', 'Rolex Boutique (1st Floor)', '4 in stock')">
                   <div class="product-thumb">⌚</div>
                   <div class="product-details">
                     <div class="product-name">Rolex Submariner Watch</div>
@@ -2221,8 +2397,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   </div>
                 </div>
 
-                <!-- Product 3 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('Zara Summer Hoodie', '₹4,990', 'Off 20%', '🧥', 'Zara Store (Ground Floor)', '62 in stock')">
                   <div class="product-thumb">🧥</div>
                   <div class="product-details">
                     <div class="product-name">Zara Summer Hoodie</div>
@@ -2231,8 +2406,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   </div>
                 </div>
 
-                <!-- Product 4 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('MAC Powder Lipstick', '₹2,450', 'Off 15%', '💄', 'MAC Beauty (Ground Floor)', '115 in stock')">
                   <div class="product-thumb">💄</div>
                   <div class="product-details">
                     <div class="product-name">MAC Powder Lipstick</div>
@@ -2241,8 +2415,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   </div>
                 </div>
 
-                <!-- Product 5 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('Prada Monolith Boots', '₹98,000', 'Off 25%', '👢', 'Prada Luxury (1st Floor)', '8 in stock')">
                   <div class="product-thumb">👢</div>
                   <div class="product-details">
                     <div class="product-name">Prada Monolith Boots</div>
@@ -2251,8 +2424,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   </div>
                 </div>
 
-                <!-- Product 6 -->
-                <div class="product-card">
+                <div class="product-card" onclick="openProductModal('Starbucks Coffee Set', '₹1,850', 'Off 10%', '☕', 'Starbucks Cafe (Ground Floor)', '40 in stock')">
                   <div class="product-thumb">☕</div>
                   <div class="product-details">
                     <div class="product-name">Starbucks Coffee Set</div>
@@ -2300,8 +2472,322 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
         </main>
       </div>
 
-      <!-- JavaScript for Charts & Telemetry -->
+      <!-- Universal Interactive Modal Window -->
+      <div class="modal-overlay" id="adminModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-box">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <div class="modal-icon" id="modalIcon">⚡</div>
+              <div>
+                <h3 class="modal-title" id="modalTitle">AXIONIX Telemetry</h3>
+                <div class="modal-subtitle" id="modalSubtitle">Live Operational Console</div>
+              </div>
+            </div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+          </div>
+
+          <div class="modal-body" id="modalBody">
+            <!-- Dynamic Modal Content Injected via JavaScript -->
+          </div>
+
+          <div class="modal-footer" id="modalFooter">
+            <button class="btn-modal-secondary" onclick="closeModal()">Close</button>
+            <button class="btn-modal-primary" id="modalPrimaryBtn" onclick="closeModal()">Confirm Action</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- JavaScript for Full Interactivity & Modals -->
       <script>
+        // Modal State Controller
+        const modal = document.getElementById('adminModal');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalFooter = document.getElementById('modalFooter');
+
+        function openModal(icon, title, subtitle, bodyHTML, primaryBtnText, primaryAction) {
+          modalIcon.innerText = icon;
+          modalTitle.innerText = title;
+          modalSubtitle.innerText = subtitle;
+          modalBody.innerHTML = bodyHTML;
+          if (primaryBtnText) {
+            modalFooter.innerHTML = \`
+              <button class="btn-modal-secondary" onclick="closeModal()">Close</button>
+              <button class="btn-modal-primary" onclick="\${primaryAction || 'closeModal()'}">\${primaryBtnText}</button>
+            \`;
+          } else {
+            modalFooter.innerHTML = \`<button class="btn-modal-secondary" onclick="closeModal()">Close</button>\`;
+          }
+          modal.classList.add('active');
+        }
+
+        function closeModal() { modal.classList.remove('active'); }
+        function closeModalOnOverlay(e) { if (e.target === modal) closeModal(); }
+
+        function setActiveNav(el) {
+          document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+          el.classList.add('active');
+        }
+
+        function switchBranch(branchName) {
+          document.getElementById('activeBranchTitle').innerText = 'AXIONIX - ' + branchName;
+          alert('Switched active branch telemetry to: ' + branchName);
+          fetchLiveStoreData();
+        }
+
+        // 1. Mall Overview Modal
+        function openOverviewModal() {
+          openModal('🏢', 'AXIONIX Mall Operational Overview', 'Real-time telemetry for Phoenix Marketcity', \`
+            <div class="mini-stat-row">
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">48/48</div><div class="mini-stat-lbl">Access Points</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val">14,280</div><div class="mini-stat-lbl">Footfall Today</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-blue);">185 Mbps</div><div class="mini-stat-lbl">Gateway Bandwidth</div></div>
+            </div>
+            <h4 style="margin:16px 0 8px 0; font-size:14px;">Floor Breakdown & Mall Capacity</h4>
+            <table class="retail-table">
+              <tr><th>Floor</th><th>Access Points</th><th>Connected Devices</th><th>Occupancy Rate</th></tr>
+              <tr><td>Ground Floor</td><td>18 APs Online</td><td>620 Users</td><td>92% (Peak)</td></tr>
+              <tr><td>1st Floor</td><td>16 APs Online</td><td>480 Users</td><td>78%</td></tr>
+              <tr><td>2nd Floor</td><td>14 APs Online</td><td>328 Users</td><td>64%</td></tr>
+            </table>
+          \`, 'Export Footfall Map', 'downloadReport()');
+        }
+
+        // 2. Connected Users Modal
+        function openUsersModal() {
+          openModal('👥', 'Connected WiFi Users Console', 'Active guest devices registered on AXIONIX Gateway 5G', \`
+            <div style="margin-bottom:12px; font-weight:600; color:var(--text-sub);">Showing 5 active devices out of 1,428 connected:</div>
+            <table class="retail-table">
+              <tr><th>User Name</th><th>IP Address</th><th>MAC Address</th><th>Duration</th><th>Action</th></tr>
+              <tr><td>Mahima Appaiah</td><td>192.168.1.104</td><td>F4:D4:88:1A:3B</td><td>42 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
+              <tr><td>Alex Chen</td><td>192.168.1.112</td><td>A2:89:C4:02:11</td><td>28 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
+              <tr><td>Sarah Jenkins</td><td>192.168.1.145</td><td>8C:1A:65:E8:DF</td><td>15 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
+              <tr><td>David K.</td><td>192.168.1.189</td><td>D0:3A:5E:9B:4C</td><td>54 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
+              <tr><td>Elena Rostova</td><td>192.168.1.201</td><td>BE:F2:77:88:99</td><td>11 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
+            </table>
+          \`, 'Refresh Devices', 'openUsersModal()');
+        }
+
+        // 3. Orders Today Modal
+        function openOrdersModal() {
+          openModal('🛒', 'Orders Console', 'Recent orders placed via AXIONIX Captive Portal', \`
+            <table class="retail-table">
+              <tr><th>Order ID</th><th>Store</th><th>Items</th><th>Total Price</th><th>Status</th></tr>
+              <tr><td>#ORD-8942</td><td>Nike Store</td><td>Nike Air Max 270 (Size 9)</td><td>₹14,500</td><td><span class="status-pill status-active">Completed</span></td></tr>
+              <tr><td>#ORD-8941</td><td>Taco Bell</td><td>2x Crunchwrap Supreme</td><td>₹650</td><td><span class="status-pill status-active">Completed</span></td></tr>
+              <tr><td>#ORD-8940</td><td>Starbucks</td><td>Iced Caramel Macchiato</td><td>₹420</td><td><span class="status-pill status-active">Completed</span></td></tr>
+              <tr><td>#ORD-8939</td><td>Zara</td><td>Oversized Summer Hoodie</td><td>₹4,990</td><td><span class="status-pill status-busy">Processing</span></td></tr>
+            </table>
+          \`, 'Export Orders CSV', 'downloadReport()');
+        }
+
+        // 4. Inventory Console Modal
+        function openInventoryModal() {
+          openModal('📦', 'Inventory & Stock Sync Console', 'Live POS stock levels across all mall retail tenants', \`
+            <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span>Low-stock alert thresholds active for 3 items:</span>
+              <button class="btn-view" onclick="alert('POS Inventory Sync completed successfully!')">⚡ Sync POS Now</button>
+            </div>
+            <table class="retail-table">
+              <tr><th>Product Name</th><th>Store</th><th>Category</th><th>Stock Level</th><th>Status</th></tr>
+              <tr><td>Nike Air Max 270</td><td>Nike Store</td><td>Footwear</td><td>34 units</td><td><span class="status-pill status-active">In Stock</span></td></tr>
+              <tr><td>Rolex Submariner Watch</td><td>Rolex Boutique</td><td>Watches</td><td>4 units</td><td><span class="status-pill status-busy">Low Stock</span></td></tr>
+              <tr><td>Prada Monolith Boots</td><td>Prada Luxury</td><td>Footwear</td><td>8 units</td><td><span class="status-pill status-busy">Low Stock</span></td></tr>
+              <tr><td>MAC Powder Lipstick</td><td>MAC Beauty</td><td>Cosmetics</td><td>115 units</td><td><span class="status-pill status-active">In Stock</span></td></tr>
+            </table>
+          \`, 'Trigger Automated Re-order', 'alert("Re-order requests dispatched to tenants")');
+        }
+
+        // 5. Customer Feedback Modal
+        function openFeedbackModal() {
+          openModal('⭐', 'Customer Feedback & Ratings Console', 'Verified guest reviews collected post-WiFi sign in', \`
+            <div style="margin-bottom:12px; font-weight:700; font-size:16px;">Average Customer Rating: 4.8 / 5.0 ★ (242 Reviews)</div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
+                <div style="font-weight:700; color:var(--warning);">★★★★★ 5.0 — Mahima A.</div>
+                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">"WiFi speed at Nike store was blazing fast! Ordered shoes seamlessly from my phone."</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
+                <div style="font-weight:700; color:var(--warning);">★★★★★ 5.0 — David K.</div>
+                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">"Great captive portal layout. Easily reserved table at Starbucks."</div>
+              </div>
+            </div>
+          \`, 'Export Feedback Report', 'downloadReport()');
+        }
+
+        // 6. Return Product Modal
+        function openReturnsModal() {
+          openModal('🔄', 'Returns & Refund Console', 'Product return authorizations and customer refunds', \`
+            <table class="retail-table">
+              <tr><th>Return ID</th><th>Order Ref</th><th>Store</th><th>Refund Amount</th><th>Status</th></tr>
+              <tr><td>#RET-104</td><td>#ORD-8820</td><td>Zara</td><td>₹2,490</td><td><span class="status-pill status-active">Refunded</span></td></tr>
+              <tr><td>#RET-105</td><td>#ORD-8814</td><td>Uniqlo</td><td>₹1,990</td><td><span class="status-pill status-busy">Pending Audit</span></td></tr>
+            </table>
+          \`, 'Process Pending Refund', 'alert("Refund request approved and processed via Gateway POS.")');
+        }
+
+        // 7. Coupons Modal
+        function openCouponsModal() {
+          openModal('🎟️', 'Active Campaigns & Promo Coupons', 'Live marketing campaigns and discount redemptions', \`
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
+                <strong style="color:var(--primary-red);">CODE: MALL20</strong>
+                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">20% Off All Dining • 418 Redeemed</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
+                <strong style="color:var(--primary-blue);">CODE: NIKEVIP15</strong>
+                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">15% Off Nike Store • 186 Redeemed</div>
+              </div>
+            </div>
+          \`, 'Create New Coupon', 'alert("Redirecting to Campaign Creator Console")');
+        }
+
+        // 8. Analytics Modal
+        function openAnalyticsModal() {
+          openModal('📈', 'Advanced Analytics Engine', 'Mall footfall conversion and category performance', \`
+            <div class="mini-stat-row">
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">19.2%</div><div class="mini-stat-lbl">Conversion Rate</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val">42 mins</div><div class="mini-stat-lbl">Avg Dwelling Time</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-red);">₹14.07L</div><div class="mini-stat-lbl">Sales Revenue</div></div>
+            </div>
+            <p style="font-size:12px; color:var(--text-sub);">Peak mall activity window recorded today between 2:00 PM and 6:00 PM on Ground Floor.</p>
+          \`, 'Download Deep Analytics PDF', 'downloadReport()');
+        }
+
+        // 9. Reports Modal
+        function openReportsModal() {
+          openModal('📄', 'Reports & Executive Snapshot Exports', 'Certified mall telemetry reports in CSV and PDF formats', \`
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button class="btn-modal-secondary" style="text-align:left; padding:12px;" onclick="downloadReport()">📊 Download Daily Sales & Revenue CSV</button>
+              <button class="btn-modal-secondary" style="text-align:left; padding:12px;" onclick="alert('Exporting PDF Executive Summary Report...')">📄 Download Executive PDF Overview</button>
+            </div>
+          \`);
+        }
+
+        // 10. System Settings Modal
+        function openSettingsModal() {
+          openModal('⚙️', 'AXIONIX Gateway & System Settings', 'Network SSID config, rate limits, and administrator credentials', \`
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label style="font-weight:600; font-size:12px;">WiFi SSID Name</label>
+                <input type="text" class="search-input" value="AXIONIX_GUEST_5G" style="margin-top:4px; padding:8px;" readonly>
+              </div>
+              <div>
+                <label style="font-weight:600; font-size:12px;">Captive Portal Session Timeout (mins)</label>
+                <input type="number" class="search-input" value="120" style="margin-top:4px; padding:8px;">
+              </div>
+            </div>
+          \`, 'Save Configuration', 'alert("System Settings saved successfully!")');
+        }
+
+        // 11. Notifications Modal
+        function openNotificationsModal() {
+          openModal('🔔', 'Live System Notifications', 'Active alerts from network gateway and retail POS', \`
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+                <strong>1. Gateway AP-12 Bandwidth Peak</strong>
+                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">AP-12 Ground Floor bandwidth reached 185Mbps. Operations normal.</div>
+              </div>
+              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+                <strong>2. Zara Inventory Sync Completed</strong>
+                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Successfully synced 62 SKU items from Zara POS server.</div>
+              </div>
+              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+                <strong>3. Automated Database Backup Created</strong>
+                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Daily snapshot backup stored successfully.</div>
+              </div>
+            </div>
+          \`, 'Mark All as Read', 'closeModal()');
+        }
+
+        // 12. Admin Profile Modal
+        function openProfileModal() {
+          openModal('👤', 'Administrator Profile', 'Mahima Appaiah — Mall Director & Super Administrator', \`
+            <div class="mini-stat-row">
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">Super Admin</div><div class="mini-stat-lbl">Role</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val">Active</div><div class="mini-stat-lbl">Session</div></div>
+            </div>
+            <p style="font-size:12px; color:var(--text-sub);">Authenticated via JWT with full read/write permissions across all mall branches and tenant inventory APIs.</p>
+          \`, 'Logout Admin', 'window.location.href="/portal"');
+        }
+
+        // 13. Search Modal
+        function openSearchModal() {
+          openModal('🔍', 'Global Search & Telemetry Filter', 'Search across stores, orders, products, and users', \`
+            <input type="text" id="modalSearchInput" class="search-input" placeholder="Type store name, product SKU, order ID..." style="margin-bottom:16px; padding:10px 14px;" onkeyup="filterSearch(this.value)">
+            <div id="searchResultsList" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openProductModal('Nike Air Max 270', '₹14,500', 'VIP 15%', '👟', 'Nike Store', '34 in stock')">👟 <strong>Nike Air Max 270</strong> — Footwear (Nike Store)</div>
+              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openStoreDetailsModal('Nike Store')">🏬 <strong>Nike Store</strong> — Ground Floor (Tier 1 Priority)</div>
+              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openOrdersModal()">🛒 <strong>Order #ORD-8942</strong> — Nike Store (₹14,500)</div>
+              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openUsersModal()">👤 <strong>Mahima Appaiah</strong> — Connected User (192.168.1.104)</div>
+            </div>
+          \`);
+          setTimeout(() => {
+            const input = document.getElementById('modalSearchInput');
+            if (input) input.focus();
+          }, 100);
+        }
+
+        function filterSearch(val) {
+          const list = document.getElementById('searchResultsList');
+          if (!val) return;
+          list.innerHTML = \`
+            <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openStoreDetailsModal('\${val}')">🔍 Matching Store / Item: <strong>\${val}</strong></div>
+            <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openOrdersModal()">🛒 Matching Order: <strong>#ORD-8942 (\${val})</strong></div>
+          \`;
+        }
+
+        // 14. Date Range Picker Modal
+        function openDateModal() {
+          openModal('📅', 'Select Date Range', 'Filter telemetry and sales reports by date', \`
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn-modal-secondary" onclick="setDate('Today (Aug 3, 2026)')">Today (Aug 3, 2026)</button>
+              <button class="btn-modal-secondary" onclick="setDate('Yesterday (Aug 2, 2026)')">Yesterday (Aug 2, 2026)</button>
+              <button class="btn-modal-secondary" onclick="setDate('Last 7 Days')">Last 7 Days</button>
+              <button class="btn-modal-secondary" onclick="setDate('This Month (August 2026)')">This Month (August 2026)</button>
+            </div>
+          \`);
+        }
+
+        function setDate(txt) {
+          document.getElementById('datePill').innerText = '📅 ' + txt;
+          closeModal();
+          alert('Filter applied for: ' + txt);
+        }
+
+        // 15. Product Details Modal
+        function openProductModal(name, price, offer, thumb, location, stock) {
+          openModal(thumb, name, location || 'Store Location', \`
+            <div class="mini-stat-row">
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-blue);">\${price}</div><div class="mini-stat-lbl">Price</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-red);">\${offer}</div><div class="mini-stat-lbl">Active Offer</div></div>
+              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">\${stock || 'Available'}</div><div class="mini-stat-lbl">Stock Level</div></div>
+            </div>
+            <p style="font-size:12px; color:var(--text-sub);">Integrated with live POS store catalog. Stock levels synced every 15 minutes.</p>
+          \`, 'Edit Product Specs', 'alert("Redirecting to Tenant Product Catalog Editor")');
+        }
+
+        // 16. Store Details & Live QR Code Modal
+        async function openStoreDetailsModal(storeName) {
+          openModal('🏬', storeName, 'Store Performance Telemetry & Live QR Code Stream', \`
+            <div style="text-align:center; padding:16px;">
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Live Store QR Code Stream</div>
+              <img src="/api/brands/1/qr" style="width:160px; height:160px; border-radius:12px; border:1px solid var(--border);" alt="Store QR Code">
+              <div style="font-size:11px; color:var(--text-sub); margin-top:8px;">Scan with mobile camera to test customer QR handoff flow.</div>
+            </div>
+          \`, 'Export Store Report', 'downloadReport()');
+        }
+
+        // Keyboard Shortcut Listener for ⌘K / Ctrl+K
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+            e.preventDefault();
+            openSearchModal();
+          }
+        });
+
         // Multi-line Orders Status Chart
         document.addEventListener('DOMContentLoaded', () => {
           const ctx = document.getElementById('ordersChart').getContext('2d');
@@ -2397,7 +2883,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
                   <td><strong>\${convRate}</strong></td>
                   <td>\${revenue}</td>
                   <td><span class="status-pill \${statusClass}">\${statusText}</span></td>
-                  <td><button class="btn-view" onclick="alert('Store Telemetry: \${b.name} | Tier: \${b.tier_priority} | Offer: \${b.active_offer || "Standard Catalog"}')">View Details</button></td>
+                  <td><button class="btn-view" onclick="openStoreDetailsModal('\${b.name}')">View Details</button></td>
                 </tr>
               \`;
             }).join('');
@@ -2415,6 +2901,14 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
+
+          openModal('📥', 'Report Downloaded Successfully', 'AXIONIX_Retail_Performance_Report.csv', \`
+            <div style="text-align:center; padding:12px;">
+              <div style="font-size:42px; margin-bottom:8px;">📄</div>
+              <div style="font-weight:700; font-size:15px; color:var(--success);">Export Complete</div>
+              <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">The retail telemetry report has been downloaded to your computer.</div>
+            </div>
+          \`);
         }
 
         fetchLiveStoreData();
@@ -2423,6 +2917,8 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
     </html>
   `);
 });
+
+// Health check endpoint
 
 // Health check endpoint
 
