@@ -46,7 +46,7 @@ module.exports = function(prisma) {
         });
 
         if (existingUser) {
-          newUser = existingUser;
+          return res.status(409).json({ success: false, error: 'User with this phone_number already exists' });
         } else {
           // Create new user in PostgreSQL
           newUser = await prisma.user.create({

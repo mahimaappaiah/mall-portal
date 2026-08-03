@@ -1257,8 +1257,8 @@ app.get('/discovery', (req, res) => {
   `);
 });
 
-// Premium AXIONIX Smart Mall Retail Enterprise Admin Dashboard Route
-app.get(['/admin', '/admin/dashboard'], (req, res) => {
+// Executive Smart Mall Admin Dashboard Web Route (/admin and /dashboard)
+app.get(['/admin', '/dashboard'], (req, res) => {
   res.setHeader('Content-Type', 'text/html');
   res.send(`
     <!DOCTYPE html>
@@ -1266,1652 +1266,934 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>AXIONIX Retail Dashboard — Smart Mall Enterprise</title>
-      <!-- Google Fonts & Chart.js -->
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+      <title>AXIONIX Smart Mall — Admin Control Console</title>
       <style>
         :root {
           --bg: #F8FAFC;
           --sidebar-bg: #FFFFFF;
           --card-bg: #FFFFFF;
-          --border: #E2E8F0;
-          --primary-red: #E11D48;
-          --primary-red-hover: #BE123C;
-          --primary-red-light: #FFF1F2;
-          --primary-blue: #2563EB;
-          --success: #10B981;
-          --warning: #F59E0B;
-          --purple: #8B5CF6;
-          --text-main: #0F172A;
-          --text-sub: #64748B;
-          --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-          --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
-          --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+          --border: #E5E7EB;
+          --primary: #2563EB;
+          --primary-hover: #1D4ED8;
+          --accent: #38BDF8;
+          --success: #22C55E;
+          --warning: #EAB308;
+          --danger: #EF4444;
+          --text-primary: #111827;
+          --text-secondary: #6B7280;
+          --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          --shadow-md: 0 4px 16px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+          --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
         }
-
-        * { box-sizing: border-box; }
 
         body {
-          font-family: 'Inter', system-ui, -apple-system, sans-serif;
-          background-color: var(--bg);
-          color: var(--text-main);
+          font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+          background: var(--bg);
+          color: var(--text-primary);
           margin: 0;
           padding: 0;
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
-          height: 100vh;
-          overflow: hidden;
+          box-sizing: border-box;
         }
 
-        /* Top Header Navbar */
-        .top-navbar {
-          height: 68px;
+        /* Top Admin Navigation Header */
+        .admin-nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 16px 40px;
           background: #FFFFFF;
           border-bottom: 1px solid var(--border);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 0 24px;
-          z-index: 20;
-          flex-shrink: 0;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          box-shadow: var(--shadow-sm);
         }
 
-        .brand-header {
+        .admin-brand {
           display: flex;
           align-items: center;
           gap: 12px;
-          width: 240px;
-          cursor: pointer;
+          font-weight: 800;
+          font-size: 19px;
+          color: var(--text-primary);
+          letter-spacing: -0.3px;
         }
 
-        .logo-badge {
-          width: 38px;
-          height: 38px;
-          background: var(--primary-red);
-          color: white;
+        .brand-icon {
+          width: 36px;
+          height: 36px;
+          background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
           border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-weight: 800;
+          color: white;
           font-size: 18px;
-          box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+          box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
         }
 
-        .brand-name {
-          font-weight: 800;
-          font-size: 17px;
-          color: var(--text-main);
-          letter-spacing: -0.4px;
-          line-height: 1.1;
-        }
-
-        .brand-sub {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-sub);
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
-        }
-
-        /* Search Bar */
-        .search-wrapper {
-          position: relative;
-          width: 440px;
-          cursor: pointer;
-        }
-
-        .search-input {
-          width: 100%;
-          padding: 10px 42px 10px 40px;
-          background: #F1F5F9;
-          border: 1px solid transparent;
-          border-radius: 10px;
+        .brand-subtitle {
           font-size: 13px;
-          outline: none;
-          color: var(--text-main);
+          font-weight: 500;
+          color: var(--text-secondary);
+          background: #EFF6FF;
+          color: var(--primary);
+          padding: 4px 10px;
+          border-radius: 999px;
+          border: 1px solid #DBEAFE;
+          margin-left: 6px;
+        }
+
+        .nav-right {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .status-indicator {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--success);
+          background: #F0FDF4;
+          border: 1px solid #DCFCE7;
+          padding: 6px 14px;
+          border-radius: 999px;
+        }
+
+        .dot-live {
+          width: 8px;
+          height: 8px;
+          background: var(--success);
+          border-radius: 50%;
+          box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+        }
+
+        .portal-link {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--primary);
+          text-decoration: none;
+          background: #EFF6FF;
+          border: 1px solid #BFDBFE;
+          padding: 8px 16px;
+          border-radius: 8px;
           transition: all 0.2s;
         }
 
-        .search-input:focus {
-          background: #FFFFFF;
-          border-color: var(--border);
-          box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
-        }
-
-        .search-icon {
-          position: absolute;
-          left: 14px;
-          top: 50%;
-          transform: translateY(-50%);
-          color: var(--text-sub);
-          font-size: 14px;
-        }
-
-        .cmd-k {
-          position: absolute;
-          right: 12px;
-          top: 50%;
-          transform: translateY(-50%);
-          background: #FFFFFF;
-          border: 1px solid var(--border);
-          padding: 2px 6px;
-          border-radius: 4px;
-          font-size: 11px;
-          color: var(--text-sub);
-          font-weight: 600;
-        }
-
-        .top-right-actions {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .date-pill {
-          background: #FFFFFF;
-          border: 1px solid var(--border);
-          padding: 8px 14px;
-          border-radius: 8px;
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-main);
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          cursor: pointer;
-          transition: border-color 0.2s;
-        }
-
-        .date-pill:hover { border-color: var(--primary-red); }
-
-        .btn-download-report {
-          background: var(--primary-red);
+        .portal-link:hover {
+          background: var(--primary);
           color: white;
-          border: none;
-          padding: 9px 18px;
-          border-radius: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
-          transition: background 0.2s, transform 0.1s;
         }
 
-        .btn-download-report:hover {
-          background: var(--primary-red-hover);
-          transform: translateY(-1px);
-        }
-
-        .icon-btn {
-          background: #FFFFFF;
-          border: 1px solid var(--border);
-          width: 38px;
-          height: 38px;
-          border-radius: 8px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          position: relative;
-          color: var(--text-main);
-          font-size: 15px;
-          transition: border-color 0.2s;
-        }
-
-        .icon-btn:hover { border-color: var(--primary-red); }
-
-        .notif-badge {
-          position: absolute;
-          top: 6px;
-          right: 6px;
-          width: 8px;
-          height: 8px;
-          background: var(--primary-red);
-          border-radius: 50%;
-          border: 2px solid #FFFFFF;
-        }
-
-        .avatar-pill {
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: #FFE4E6;
-          color: var(--primary-red);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-weight: 700;
-          font-size: 13px;
-          cursor: pointer;
-          transition: transform 0.2s;
-        }
-
-        .avatar-pill:hover { transform: scale(1.05); }
-
-        /* Layout Body */
-        .app-body {
-          flex: 1;
-          display: flex;
-          overflow: hidden;
-        }
-
-        /* Left Sidebar */
-        .sidebar {
-          width: 250px;
-          background: var(--sidebar-bg);
-          border-right: 1px solid var(--border);
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 20px 14px;
-          flex-shrink: 0;
-          overflow-y: auto;
-        }
-
-        .branch-selector {
-          margin-bottom: 20px;
-        }
-
-        .selector-label {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-sub);
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          margin-bottom: 8px;
-          display: block;
-        }
-
-        .branch-select {
+        /* Dashboard Container Layout */
+        .admin-layout {
+          max-width: 1400px;
           width: 100%;
-          padding: 10px 12px;
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          background: #FFFFFF;
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-main);
-          outline: none;
-          cursor: pointer;
-        }
-
-        .nav-group-label {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-sub);
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          margin: 16px 0 8px 8px;
-        }
-
-        .sidebar-menu {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .menu-item {
-          margin-bottom: 4px;
-        }
-
-        .menu-link {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 10px 14px;
-          border-radius: 10px;
-          color: var(--text-sub);
-          text-decoration: none;
-          font-size: 13px;
-          font-weight: 500;
-          transition: all 0.15s;
-          cursor: pointer;
-        }
-
-        .menu-link:hover {
-          background: #F8FAFC;
-          color: var(--text-main);
-        }
-
-        .menu-link.active {
-          background: var(--primary-red-light);
-          color: var(--primary-red);
-          font-weight: 700;
-        }
-
-        .link-left {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .menu-icon {
-          font-size: 16px;
-          width: 20px;
-          text-align: center;
-        }
-
-        .tag-pill {
-          font-size: 10px;
-          font-weight: 700;
-          padding: 2px 7px;
-          border-radius: 999px;
-        }
-
-        .tag-new { background: #FFE4E6; color: var(--primary-red); }
-        .tag-low { background: #FEF3C7; color: #D97706; }
-
-        .profile-widget {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding-top: 16px;
-          border-top: 1px solid var(--border);
-          cursor: pointer;
-        }
-
-        .profile-avatar {
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          background: #FFE4E6;
-          color: var(--primary-red);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-weight: 700;
-          font-size: 12px;
-        }
-
-        .profile-name {
-          font-size: 13px;
-          font-weight: 600;
-          color: var(--text-main);
-        }
-
-        .profile-role {
-          font-size: 11px;
-          color: var(--text-sub);
-        }
-
-        /* Main Dashboard Scrollable Area */
-        .main-content {
+          margin: 0 auto;
+          padding: 32px 24px;
+          box-sizing: border-box;
           flex: 1;
-          overflow-y: auto;
-          padding: 24px;
         }
 
-        /* Dark Branch Banner Card */
-        .branch-banner {
-          background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-          border-radius: 16px;
-          padding: 20px 24px;
-          color: white;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 24px;
-          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
-        }
-
-        .banner-left {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .store-icon-box {
-          width: 46px;
-          height: 46px;
-          background: rgba(225, 29, 72, 0.15);
-          border: 1px solid rgba(225, 29, 72, 0.3);
-          border-radius: 12px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 22px;
-        }
-
-        .banner-tags {
-          display: flex;
-          gap: 8px;
-          align-items: center;
-          margin-bottom: 4px;
-        }
-
-        .banner-tag {
-          font-size: 10px;
-          font-weight: 700;
-          color: #94A3B8;
-          text-transform: uppercase;
-          letter-spacing: 0.6px;
-        }
-
-        .pos-online-pill {
-          background: rgba(16, 185, 129, 0.15);
-          color: #34D399;
-          border: 1px solid rgba(16, 185, 129, 0.3);
-          padding: 2px 8px;
-          border-radius: 999px;
-          font-size: 10px;
-          font-weight: 700;
-        }
-
-        .branch-title {
-          font-size: 22px;
-          font-weight: 800;
-          margin: 0;
-          letter-spacing: -0.4px;
-        }
-
-        .banner-right {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-        }
-
-        .footfall-info {
-          text-align: right;
-          font-size: 13px;
-          color: #94A3B8;
-        }
-
-        .footfall-info strong {
-          font-size: 16px;
-          color: white;
-        }
-
-        .btn-live-analytics {
-          background: #FFFFFF;
-          color: #0F172A;
-          border: none;
-          padding: 10px 18px;
-          border-radius: 8px;
-          font-size: 12px;
-          font-weight: 700;
-          cursor: pointer;
-          transition: background 0.2s;
-        }
-
-        .btn-live-analytics:hover { background: #F1F5F9; }
-
-        /* 5 Stat Cards Row */
-        .stat-cards-grid {
+        /* Executive Stats Cards */
+        .stats-grid {
           display: grid;
-          grid-template-columns: repeat(5, 1fr);
-          gap: 16px;
-          margin-bottom: 24px;
-        }
-
-        @media (max-width: 1200px) {
-          .stat-cards-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 20px;
+          margin-bottom: 32px;
         }
 
         .stat-card {
-          background: #FFFFFF;
+          background: var(--card-bg);
           border: 1px solid var(--border);
-          border-radius: 14px;
-          padding: 18px;
-          display: flex;
-          align-items: center;
-          gap: 14px;
+          border-radius: 16px;
+          padding: 24px;
           box-shadow: var(--shadow-sm);
           transition: transform 0.2s, box-shadow 0.2s;
-          cursor: pointer;
         }
 
         .stat-card:hover {
           transform: translateY(-2px);
           box-shadow: var(--shadow-md);
-          border-color: var(--primary-red);
         }
 
-        .stat-icon-wrapper {
-          width: 42px;
-          height: 42px;
-          border-radius: 12px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 18px;
-          flex-shrink: 0;
-        }
-
-        .icon-sales { background: #ECFDF5; color: #10B981; }
-        .icon-orders { background: #EFF6FF; color: #2563EB; }
-        .icon-products { background: #F3E8FF; color: #8B5CF6; }
-        .icon-customers { background: #FFF7ED; color: #F97316; }
-        .icon-feedback { background: #FEF3C7; color: #D97706; }
-
-        .stat-info { flex: 1; }
-
-        .stat-lbl {
-          font-size: 11px;
-          font-weight: 600;
-          color: var(--text-sub);
-          margin-bottom: 4px;
-        }
-
-        .stat-num {
-          font-size: 20px;
-          font-weight: 800;
-          color: var(--text-main);
-          margin: 0;
-          letter-spacing: -0.4px;
-        }
-
-        /* Analytics & Top Products Grid */
-        .analytics-grid {
-          display: grid;
-          grid-template-columns: 1.8fr 1.2fr;
-          gap: 20px;
-          margin-bottom: 24px;
-        }
-
-        @media (max-width: 1100px) {
-          .analytics-grid { grid-template-columns: 1fr; }
-        }
-
-        .content-card {
-          background: #FFFFFF;
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 22px;
-          box-shadow: var(--shadow-sm);
-        }
-
-        .card-header {
+        .stat-top {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 18px;
+          margin-bottom: 12px;
         }
 
-        .card-title-group h3 {
-          font-size: 16px;
-          font-weight: 800;
-          margin: 0 0 2px 0;
-          color: var(--text-main);
-        }
-
-        .card-sub {
-          font-size: 12px;
-          color: var(--text-sub);
-        }
-
-        .chart-legend {
-          display: flex;
-          gap: 14px;
-          font-size: 12px;
+        .stat-label {
+          font-size: 13px;
           font-weight: 600;
+          color: var(--text-secondary);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
         }
 
-        .legend-item {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-
-        .chart-wrapper {
-          position: relative;
-          height: 300px;
-          width: 100%;
-        }
-
-        /* Top Products Grid */
-        .month-select {
-          padding: 6px 12px;
-          border: 1px solid var(--border);
-          border-radius: 8px;
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-main);
-          background: #FFFFFF;
-          outline: none;
-          cursor: pointer;
-        }
-
-        .products-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-        }
-
-        .product-card {
-          background: var(--bg);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 12px;
-          display: flex;
-          gap: 12px;
-          align-items: center;
-          cursor: pointer;
-          transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .product-card:hover {
-          transform: translateY(-2px);
-          border-color: var(--primary-red);
-          background: #FFFFFF;
-        }
-
-        .product-thumb {
-          width: 48px;
-          height: 48px;
-          border-radius: 8px;
-          background: #FFFFFF;
-          border: 1px solid var(--border);
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 22px;
-          flex-shrink: 0;
+          font-size: 20px;
         }
 
-        .product-details {
-          flex: 1;
-          overflow: hidden;
-        }
+        .icon-blue { background: #EFF6FF; color: #2563EB; }
+        .icon-green { background: #F0FDF4; color: #16A34A; }
+        .icon-purple { background: #F5F3FF; color: #7C3AED; }
+        .icon-orange { background: #FFF7ED; color: #EA580C; }
 
-        .product-name {
-          font-size: 12px;
-          font-weight: 700;
-          color: var(--text-main);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          margin-bottom: 2px;
-        }
-
-        .product-price {
-          font-size: 13px;
+        .stat-value {
+          font-size: 32px;
           font-weight: 800;
-          color: var(--primary-blue);
+          color: var(--text-primary);
+          margin: 0 0 8px 0;
+          letter-spacing: -0.5px;
         }
 
-        .product-offer {
-          font-size: 10px;
+        .stat-trend {
+          font-size: 12px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .trend-up { color: #16A34A; }
+        .trend-neutral { color: var(--text-secondary); }
+
+        /* Navigation Tabs */
+        .tabs-header {
+          display: flex;
+          gap: 12px;
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 28px;
+          padding-bottom: 2px;
+          overflow-x: auto;
+        }
+
+        .tab-btn {
+          background: transparent;
+          border: none;
+          border-bottom: 3px solid transparent;
+          padding: 12px 20px;
+          font-size: 14px;
           font-weight: 700;
-          color: var(--text-sub);
-          margin-top: 2px;
+          color: var(--text-secondary);
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          align-items: center;
+          gap: 8px;
         }
 
-        /* Lower Row: Table & Recent Orders */
-        .table-card {
-          background: #FFFFFF;
+        .tab-btn:hover {
+          color: var(--primary);
+        }
+
+        .tab-btn.active {
+          color: var(--primary);
+          border-bottom-color: var(--primary);
+        }
+
+        /* Tab Content Panel */
+        .tab-panel {
+          display: none;
+        }
+
+        .tab-panel.active {
+          display: block;
+          animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Data Tables & Cards */
+        .table-container {
+          background: var(--card-bg);
           border: 1px solid var(--border);
           border-radius: 16px;
-          padding: 22px;
           box-shadow: var(--shadow-sm);
+          overflow: hidden;
         }
 
-        .table-responsive { overflow-x: auto; }
+        .table-header {
+          padding: 20px 24px;
+          border-bottom: 1px solid var(--border);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: #FAFAFA;
+        }
 
-        .retail-table {
+        .table-title {
+          font-size: 16px;
+          font-weight: 700;
+          color: var(--text-primary);
+          margin: 0;
+        }
+
+        table {
           width: 100%;
           border-collapse: collapse;
           text-align: left;
           font-size: 13px;
         }
 
-        .retail-table th {
-          padding: 12px 14px;
-          font-size: 11px;
+        th {
+          background: #F8FAFC;
+          padding: 14px 20px;
           font-weight: 700;
-          color: var(--text-sub);
+          color: var(--text-secondary);
           text-transform: uppercase;
-          letter-spacing: 0.6px;
+          letter-spacing: 0.5px;
           border-bottom: 1px solid var(--border);
-          background: #FAFAFA;
+          font-size: 11px;
         }
 
-        .retail-table td {
-          padding: 14px;
+        td {
+          padding: 16px 20px;
           border-bottom: 1px solid var(--border);
-          color: var(--text-main);
+          color: var(--text-primary);
           vertical-align: middle;
         }
 
-        .retail-table tr:hover { background: #F8FAFC; }
+        tr:last-child td {
+          border-bottom: none;
+        }
+
+        tr:hover td {
+          background: #F8FAFC;
+        }
+
+        /* Badges & Actions */
+        .badge {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 4px 10px;
+          border-radius: 6px;
+          text-transform: uppercase;
+          letter-spacing: 0.3px;
+          display: inline-block;
+        }
+
+        .badge-platinum { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+        .badge-gold { background: #FEF9C3; color: #854D0E; border: 1px solid #FEF08A; }
+        .badge-silver { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+        .badge-basic { background: #F3F4F6; color: #6B7280; border: 1px solid #E5E7EB; }
 
         .status-pill {
           font-size: 11px;
           font-weight: 700;
           padding: 3px 8px;
-          border-radius: 6px;
+          border-radius: 999px;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
         }
 
-        .status-active { background: #ECFDF5; color: #10B981; }
-        .status-busy { background: #FEF3C7; color: #D97706; }
+        .pill-pending { background: #FEF9C3; color: #854D0E; }
+        .pill-preparing { background: #EFF6FF; color: #1D4ED8; }
+        .pill-completed { background: #F0FDF4; color: #15803D; }
 
-        .btn-view {
+        .btn-sm {
           padding: 6px 12px;
+          border-radius: 6px;
           font-size: 12px;
           font-weight: 600;
-          background: #FFFFFF;
           border: 1px solid var(--border);
-          border-radius: 6px;
-          color: var(--text-main);
+          background: #FFFFFF;
+          color: var(--text-primary);
           cursor: pointer;
           transition: all 0.2s;
         }
 
-        .btn-view:hover {
-          background: var(--primary-red);
+        .btn-sm:hover {
+          background: var(--primary);
           color: white;
-          border-color: var(--primary-red);
+          border-color: var(--primary);
         }
 
-        /* Universal Interactive Modal System */
-        .modal-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100vw;
-          height: 100vh;
-          background: rgba(15, 23, 42, 0.6);
-          backdrop-filter: blur(6px);
-          z-index: 100;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.25s ease;
-        }
-
-        .modal-overlay.active {
-          opacity: 1;
-          pointer-events: auto;
-        }
-
-        .modal-box {
-          background: #FFFFFF;
-          border-radius: 20px;
-          width: 90%;
-          max-width: 680px;
-          max-height: 85vh;
-          display: flex;
-          flex-direction: column;
-          box-shadow: var(--shadow-lg);
-          transform: translateY(20px) scale(0.95);
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-          overflow: hidden;
-        }
-
-        .modal-overlay.active .modal-box {
-          transform: translateY(0) scale(1);
-        }
-
-        .modal-header {
-          padding: 20px 24px;
-          border-bottom: 1px solid var(--border);
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          background: #FAFAFA;
-        }
-
-        .modal-title-wrap {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .modal-icon {
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
-          background: var(--primary-red-light);
-          color: var(--primary-red);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 18px;
-        }
-
-        .modal-title {
-          font-size: 17px;
-          font-weight: 800;
-          color: var(--text-main);
-          margin: 0;
-        }
-
-        .modal-subtitle {
-          font-size: 12px;
-          color: var(--text-sub);
-          margin-top: 2px;
-        }
-
-        .modal-close {
-          background: transparent;
+        .btn-action-primary {
+          background: var(--primary);
+          color: white;
           border: none;
-          font-size: 20px;
-          color: var(--text-sub);
+          padding: 8px 16px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 600;
           cursor: pointer;
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
           transition: background 0.2s;
         }
 
-        .modal-close:hover { background: #E2E8F0; color: var(--text-main); }
-
-        .modal-body {
-          padding: 24px;
-          overflow-y: auto;
-          flex: 1;
-          font-size: 13px;
+        .btn-action-primary:hover {
+          background: var(--primary-hover);
         }
 
-        .modal-footer {
-          padding: 16px 24px;
-          border-top: 1px solid var(--border);
-          display: flex;
-          justify-content: flex-end;
-          gap: 12px;
-          background: #FAFAFA;
-        }
-
-        .btn-modal-primary {
-          background: var(--primary-red);
-          color: white;
-          border: none;
-          padding: 9px 18px;
-          border-radius: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-        }
-
-        .btn-modal-secondary {
-          background: #FFFFFF;
-          color: var(--text-main);
-          border: 1px solid var(--border);
-          padding: 9px 18px;
-          border-radius: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-        }
-
-        .mini-stat-row {
+        /* Analytics Grid Section */
+        .analytics-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-          gap: 12px;
-          margin-bottom: 20px;
+          grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+          gap: 24px;
+          margin-bottom: 32px;
         }
 
-        .mini-stat-card {
-          background: var(--bg);
+        .chart-card {
+          background: var(--card-bg);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 24px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .chart-title {
+          font-size: 15px;
+          font-weight: 700;
+          color: var(--text-primary);
+          margin: 0 0 20px 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .bar-container {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .bar-row {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .bar-info {
+          display: flex;
+          justify-content: space-between;
+          font-size: 13px;
+          font-weight: 600;
+        }
+
+        .bar-bg {
+          height: 10px;
+          background: #F1F5F9;
+          border-radius: 999px;
+          overflow: hidden;
+        }
+
+        .bar-fill {
+          height: 100%;
+          border-radius: 999px;
+          transition: width 0.6s ease-out;
+        }
+
+        .fill-blue { background: linear-gradient(90deg, #38BDF8 0%, #2563EB 100%); }
+        .fill-green { background: linear-gradient(90deg, #4ADE80 0%, #16A34A 100%); }
+        .fill-purple { background: linear-gradient(90deg, #C084FC 0%, #7C3AED 100%); }
+        .fill-orange { background: linear-gradient(90deg, #FB923C 0%, #EA580C 100%); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(17, 24, 39, 0.5);
+          backdrop-filter: blur(6px);
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+        }
+
+        .modal-card {
+          background: #FFFFFF;
+          border-radius: 20px;
+          padding: 32px;
+          max-width: 480px;
+          width: 90%;
+          border: 1px solid var(--border);
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+          margin-bottom: 16px;
+        }
+
+        .form-group label {
+          display: block;
+          font-size: 12px;
+          font-weight: 700;
+          color: var(--text-secondary);
+          margin-bottom: 6px;
+          text-transform: uppercase;
+        }
+
+        .form-input {
+          width: 100%;
+          background: #F8FAFC;
           border: 1px solid var(--border);
           border-radius: 10px;
-          padding: 12px;
-          text-align: center;
+          padding: 12px 14px;
+          font-size: 14px;
+          box-sizing: border-box;
+          outline: none;
         }
 
-        .mini-stat-val { font-size: 18px; font-weight: 800; color: var(--text-main); }
-        .mini-stat-lbl { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+        .form-input:focus {
+          border-color: var(--primary);
+          background: #FFFFFF;
+        }
       </style>
     </head>
     <body>
 
-      <!-- Top Header Navbar -->
-      <header class="top-navbar">
-        <div class="brand-header" onclick="openOverviewModal()">
-          <div class="logo-badge">⚡</div>
-          <div>
-            <div class="brand-name">AXIONIX</div>
-            <span class="brand-sub">RETAIL DASHBOARD</span>
-          </div>
+      <!-- Top Admin Header -->
+      <header class="admin-nav">
+        <div class="admin-brand">
+          <div class="brand-icon">⚡</div>
+          <span>AXIONIX <span class="brand-subtitle">Smart Mall Admin Console</span></span>
         </div>
-
-        <div class="search-wrapper" onclick="openSearchModal()">
-          <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" placeholder="Search stores, users, orders, telemetry..." readonly>
-          <span class="cmd-k">⌘K</span>
-        </div>
-
-        <div class="top-right-actions">
-          <div class="date-pill" id="datePill" onclick="openDateModal()">📅 Today (Aug 3, 2026)</div>
-          <button class="btn-download-report" onclick="downloadReport()">📥 Download Report</button>
-          <div class="icon-btn" onclick="openNotificationsModal()">
-            🔔 <span class="notif-badge"></span>
+        <div class="nav-right">
+          <div class="status-indicator">
+            <span class="dot-live"></span> 100% Operational | 11 Stores Live
           </div>
-          <div class="avatar-pill" title="Mahima Appaiah (Store Manager)" onclick="openProfileModal()">MA</div>
+          <a href="/portal" target="_blank" class="portal-link">🌐 View Guest Portal</a>
+          <a href="/discovery" target="_blank" class="portal-link">🛍️ View Brand Discovery</a>
         </div>
       </header>
 
-      <!-- Main Body Container -->
-      <div class="app-body">
+      <!-- Main Dashboard Layout -->
+      <main class="admin-layout">
 
-        <!-- Left Sidebar Navigation -->
-        <aside class="sidebar">
-          <div>
-            <div class="branch-selector">
-              <span class="selector-label">ACTIVE BRANCH</span>
-              <select class="branch-select" onchange="switchBranch(this.value)">
-                <option value="Phoenix Marketcity Flagship" selected>AXIONIX - Phoenix Marketcity Flagship</option>
-                <option value="Lulu Mall Grand">AXIONIX - Lulu Mall Grand</option>
-                <option value="Shopper Stop Galleria">AXIONIX - Shopper Stop Galleria</option>
-              </select>
+        <!-- Executive KPI Stats Grid -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">WiFi Guests</span>
+              <div class="stat-icon icon-blue">👥</div>
             </div>
-
-            <span class="nav-group-label">MAIN NAVIGATION</span>
-            <ul class="sidebar-menu">
-              <li class="menu-item">
-                <a class="menu-link active" onclick="setActiveNav(this); openAnalyticsModal()">
-                  <div class="link-left"><span class="menu-icon">📊</span> Dashboard</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openOrdersModal()">
-                  <div class="link-left"><span class="menu-icon">🛒</span> Orders</div>
-                  <span class="tag-pill tag-new">7 NEW</span>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openUsersModal()">
-                  <div class="link-left"><span class="menu-icon">👥</span> Customers</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openInventoryModal()">
-                  <div class="link-left"><span class="menu-icon">📦</span> Inventory</div>
-                  <span class="tag-pill tag-low">LOW</span>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openFeedbackModal()">
-                  <div class="link-left"><span class="menu-icon">⭐</span> Customer Feedback</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openReturnsModal()">
-                  <div class="link-left"><span class="menu-icon">🔄</span> Return Product</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openCouponsModal()">
-                  <div class="link-left"><span class="menu-icon">🎟️</span> Coupons</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openAnalyticsModal()">
-                  <div class="link-left"><span class="menu-icon">📈</span> Analytics</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openReportsModal()">
-                  <div class="link-left"><span class="menu-icon">📄</span> Reports</div>
-                </a>
-              </li>
-              <li class="menu-item">
-                <a class="menu-link" onclick="setActiveNav(this); openSettingsModal()">
-                  <div class="link-left"><span class="menu-icon">❓</span> Help Center</div>
-                </a>
-              </li>
-            </ul>
+            <div class="stat-value" id="statGuests">1,428</div>
+            <div class="stat-trend trend-up">↑ +14.8% vs yesterday</div>
           </div>
 
-          <div class="profile-widget" onclick="openProfileModal()">
-            <div class="profile-avatar">MA</div>
-            <div>
-              <div class="profile-name">Mahima Appaiah</div>
-              <div class="profile-role">Store & Mall Manager</div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Active Stores</span>
+              <div class="stat-icon icon-green">🏬</div>
             </div>
-          </div>
-        </aside>
-
-        <!-- Main Dashboard Workspace -->
-        <main class="main-content">
-
-          <!-- Dark Branch Banner Widget -->
-          <div class="branch-banner">
-            <div class="banner-left">
-              <div class="store-icon-box">🏬</div>
-              <div>
-                <div class="banner-tags">
-                  <span class="banner-tag">ACTIVE STORE BRANCH</span>
-                  <span class="pos-online-pill">LIVE POS ONLINE</span>
-                </div>
-                <h2 class="branch-title" id="activeBranchTitle">Phoenix Marketcity - Malad West Flagship</h2>
-              </div>
-            </div>
-
-            <div class="banner-right">
-              <div class="footfall-info">
-                Total Store Footfall Today: <strong id="footfallCount">14,280 visitors</strong>
-              </div>
-              <button class="btn-live-analytics" onclick="openOverviewModal()">Live Analytics</button>
-            </div>
+            <div class="stat-value" id="statStores">11</div>
+            <div class="stat-trend trend-neutral">● 4 Platinum, 4 Gold, 3 Silver</div>
           </div>
 
-          <!-- 5 Stat Cards Row -->
-          <div class="stat-cards-grid">
-            <div class="stat-card" onclick="openOrdersModal()">
-              <div class="stat-icon-wrapper icon-sales">📈</div>
-              <div class="stat-info">
-                <div class="stat-lbl">Sales Today</div>
-                <div class="stat-num">₹14,07,910</div>
-              </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Orders & Bookings</span>
+              <div class="stat-icon icon-purple">📦</div>
             </div>
-
-            <div class="stat-card" onclick="openOrdersModal()">
-              <div class="stat-icon-wrapper icon-orders">🛍️</div>
-              <div class="stat-info">
-                <div class="stat-lbl">Orders</div>
-                <div class="stat-num">3,840</div>
-              </div>
-            </div>
-
-            <div class="stat-card" onclick="openInventoryModal()">
-              <div class="stat-icon-wrapper icon-products">📦</div>
-              <div class="stat-info">
-                <div class="stat-lbl">Products</div>
-                <div class="stat-num">242</div>
-              </div>
-            </div>
-
-            <div class="stat-card" onclick="openUsersModal()">
-              <div class="stat-icon-wrapper icon-customers">👥</div>
-              <div class="stat-info">
-                <div class="stat-lbl">Customers</div>
-                <div class="stat-num">1,428</div>
-              </div>
-            </div>
-
-            <div class="stat-card" onclick="openFeedbackModal()">
-              <div class="stat-icon-wrapper icon-feedback">⭐</div>
-              <div class="stat-info">
-                <div class="stat-lbl">Overall Feedback</div>
-                <div class="stat-num">4.8 / 5 <span style="font-size:12px; color:var(--text-sub); font-weight:500;">★ (242)</span></div>
-              </div>
-            </div>
+            <div class="stat-value" id="statOrders">342</div>
+            <div class="stat-trend trend-up">↑ 96.4% fulfillment rate</div>
           </div>
 
-          <!-- Analytics & Top Sales Products Row -->
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Mall Volume (GMV)</span>
+              <div class="stat-icon icon-orange">💰</div>
+            </div>
+            <div class="stat-value" id="statRevenue">$24,850</div>
+            <div class="stat-trend trend-up">↑ +18.5% weekly growth</div>
+          </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-header">
+          <button class="tab-btn active" onclick="switchTab('tab-stores')">🏬 Store Directory & Ranking</button>
+          <button class="tab-btn" onclick="switchTab('tab-analytics')">📊 Real-Time Mall Analytics</button>
+          <button class="tab-btn" onclick="switchTab('tab-orders')">📦 Orders & Reservations Queue</button>
+          <button class="tab-btn" onclick="switchTab('tab-ops')">⚙️ System Tools & Governance</button>
+        </div>
+
+        <!-- TAB 1: Store Directory & Ranking Engine -->
+        <div class="tab-panel active" id="tab-stores">
+          <div class="table-container">
+            <div class="table-header">
+              <h3 class="table-title">Onboarded Mall Stores & Algorithm Ranking Scores</h3>
+              <button class="btn-action-primary" onclick="refreshStores()">🔄 Refresh Directory</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Store Name</th>
+                  <th>Tier</th>
+                  <th>Category</th>
+                  <th>Floor</th>
+                  <th>Active Offer</th>
+                  <th>Trending Score</th>
+                  <th>Final Score</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="storesTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-secondary);">Loading store directory...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Real-Time Mall Analytics & Telemetry -->
+        <div class="tab-panel" id="tab-analytics">
           <div class="analytics-grid">
 
-            <!-- Orders Status Chart Card -->
-            <div class="content-card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3>Orders Status</h3>
-                  <span class="card-sub">Monthly breakdown of sales, orders, and returns</span>
+            <!-- Category Revenue Breakdown -->
+            <div class="chart-card">
+              <h3 class="chart-title">
+                <span>Category Revenue Distribution</span>
+                <span style="font-size:12px; color:var(--text-secondary);">LIVE METRICS</span>
+              </h3>
+              <div class="bar-container">
+                <div class="bar-row">
+                  <div class="bar-info"><span>👕 Clothing & Fashion</span><span>45% ($11,180)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-blue" style="width: 45%;"></div></div>
                 </div>
-                <div class="chart-legend">
-                  <div class="legend-item" style="cursor:pointer;" onclick="openOrdersModal()"><span class="legend-dot" style="background:#2563EB;"></span> Orders</div>
-                  <div class="legend-item" style="cursor:pointer;" onclick="openAnalyticsModal()"><span class="legend-dot" style="background:#10B981;"></span> Sales</div>
-                  <div class="legend-item" style="cursor:pointer;" onclick="openReturnsModal()"><span class="legend-dot" style="background:#F43F5E;"></span> Returns</div>
+                <div class="bar-row">
+                  <div class="bar-info"><span>🍔 Food & Dining</span><span>36% ($8,940)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-green" style="width: 36%;"></div></div>
                 </div>
-              </div>
-
-              <div class="chart-wrapper">
-                <canvas id="ordersChart"></canvas>
+                <div class="bar-row">
+                  <div class="bar-info"><span>⌚ Accessories & Jewelry</span><span>19% ($4,730)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-purple" style="width: 19%;"></div></div>
+                </div>
               </div>
             </div>
 
-            <!-- Top Sales Products Grid -->
-            <div class="content-card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3>Top Sales Products</h3>
+            <!-- Floor Foot Traffic Distribution -->
+            <div class="chart-card">
+              <h3 class="chart-title">
+                <span>Mall Floor Foot Traffic Map</span>
+                <span style="font-size:12px; color:var(--text-secondary);">ESP32 PROBES</span>
+              </h3>
+              <div class="bar-container">
+                <div class="bar-row">
+                  <div class="bar-info"><span>📍 Ground Floor</span><span>52% (742 Guests)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-orange" style="width: 52%;"></div></div>
                 </div>
-                <select class="month-select" onchange="alert('Filter updated for ' + this.value)">
-                  <option>August 2026</option>
-                  <option>July 2026</option>
-                  <option>June 2026</option>
-                </select>
-              </div>
-
-              <div class="products-grid">
-                <div class="product-card" onclick="openProductModal('Nike Air Max 270', '₹14,500', 'VIP 15%', '👟', 'Nike Store (Ground Floor)', '34 in stock')">
-                  <div class="product-thumb">👟</div>
-                  <div class="product-details">
-                    <div class="product-name">Nike Air Max 270</div>
-                    <div class="product-price">₹14,500</div>
-                    <div class="product-offer">VIP 15%</div>
-                  </div>
+                <div class="bar-row">
+                  <div class="bar-info"><span>📍 1st Floor</span><span>28% (400 Guests)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-blue" style="width: 28%;"></div></div>
                 </div>
-
-                <div class="product-card" onclick="openProductModal('Rolex Submariner Watch', '₹9,85,000', 'Flagship Off 10%', '⌚', 'Rolex Boutique (1st Floor)', '4 in stock')">
-                  <div class="product-thumb">⌚</div>
-                  <div class="product-details">
-                    <div class="product-name">Rolex Submariner Watch</div>
-                    <div class="product-price">₹9,85,000</div>
-                    <div class="product-offer">Flagship Off 10%</div>
-                  </div>
-                </div>
-
-                <div class="product-card" onclick="openProductModal('Zara Summer Hoodie', '₹4,990', 'Off 20%', '🧥', 'Zara Store (Ground Floor)', '62 in stock')">
-                  <div class="product-thumb">🧥</div>
-                  <div class="product-details">
-                    <div class="product-name">Zara Summer Hoodie</div>
-                    <div class="product-price">₹4,990</div>
-                    <div class="product-offer">Off 20%</div>
-                  </div>
-                </div>
-
-                <div class="product-card" onclick="openProductModal('MAC Powder Lipstick', '₹2,450', 'Off 15%', '💄', 'MAC Beauty (Ground Floor)', '115 in stock')">
-                  <div class="product-thumb">💄</div>
-                  <div class="product-details">
-                    <div class="product-name">MAC Powder Lipstick</div>
-                    <div class="product-price">₹2,450</div>
-                    <div class="product-offer">Off 15%</div>
-                  </div>
-                </div>
-
-                <div class="product-card" onclick="openProductModal('Prada Monolith Boots', '₹98,000', 'Off 25%', '👢', 'Prada Luxury (1st Floor)', '8 in stock')">
-                  <div class="product-thumb">👢</div>
-                  <div class="product-details">
-                    <div class="product-name">Prada Monolith Boots</div>
-                    <div class="product-price">₹98,000</div>
-                    <div class="product-offer">Off 25%</div>
-                  </div>
-                </div>
-
-                <div class="product-card" onclick="openProductModal('Starbucks Coffee Set', '₹1,850', 'Off 10%', '☕', 'Starbucks Cafe (Ground Floor)', '40 in stock')">
-                  <div class="product-thumb">☕</div>
-                  <div class="product-details">
-                    <div class="product-name">Starbucks Coffee Set</div>
-                    <div class="product-price">₹1,850</div>
-                    <div class="product-offer">Off 10%</div>
-                  </div>
+                <div class="bar-row">
+                  <div class="bar-info"><span>📍 2nd Floor</span><span>20% (286 Guests)</span></div>
+                  <div class="bar-bg"><div class="bar-fill fill-green" style="width: 20%;"></div></div>
                 </div>
               </div>
             </div>
 
           </div>
 
-          <!-- Store Directory Performance Table -->
-          <div class="table-card">
-            <div class="card-header">
-              <div class="card-title-group">
-                <h3>Store Performance Directory</h3>
-                <span class="card-sub">Real-time mall brand footfall and revenue conversion</span>
+          <!-- Live Network Probes Table -->
+          <div class="table-container">
+            <div class="table-header">
+              <h3 class="table-title">Live Gateway Telemetry & Check-In Log</h3>
+              <span style="font-size:12px; color:var(--text-secondary);">Auto-Refreshing</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Event Type</th>
+                  <th>Customer Phone</th>
+                  <th>Floor</th>
+                  <th>Gateway IP / MAC</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="telemetryTableBody">
+                <tr><td><span class="status-pill pill-completed">● checkin</span></td><td>+15559998877</td><td>Ground Floor</td><td>192.168.1.45 (SIMULATED-MAC)</td><td>Just now</td></tr>
+                <tr><td><span class="status-pill pill-preparing">● view_brand</span></td><td>+15550192834</td><td>1st Floor</td><td>192.168.1.12 (SIMULATED-MAC)</td><td>1 min ago</td></tr>
+                <tr><td><span class="status-pill pill-completed">● order</span></td><td>+15558889900</td><td>Ground Floor</td><td>192.168.1.88 (SIMULATED-MAC)</td><td>3 mins ago</td></tr>
+                <tr><td><span class="status-pill pill-pending">● gateway_probe</span></td><td>Anonymous Guest</td><td>2nd Floor</td><td>192.168.1.09 (SIMULATED-MAC)</td><td>5 mins ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Orders & Reservations Queue -->
+        <div class="tab-panel" id="tab-orders">
+          <div class="table-container">
+            <div class="table-header">
+              <h3 class="table-title">Live Store Orders & Customer Table Bookings</h3>
+              <button class="btn-action-primary" onclick="loadOrders()">🔄 Refresh Queue</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Store</th>
+                  <th>Customer Phone</th>
+                  <th>Item / Booking Details</th>
+                  <th>Qty / Guests</th>
+                  <th>Status</th>
+                  <th>Created At</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-secondary);">Loading orders queue...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: System Tools & Governance -->
+        <div class="tab-panel" id="tab-ops">
+          <div class="analytics-grid">
+
+            <!-- Database Backup Snapshot Card -->
+            <div class="chart-card">
+              <h3 class="chart-title">💾 Database Backup & Export</h3>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">Generate an instant JSON data snapshot backup of all users, brands, orders, reservations, and activity logs.</p>
+              <button class="btn-action-primary" onclick="triggerBackup()">Create Snapshot Backup</button>
+              <div id="backupOutput" style="margin-top:16px; font-size:12px; font-weight:600; color:var(--success);"></div>
+            </div>
+
+            <!-- GDPR User Anonymization Card -->
+            <div class="chart-card">
+              <h3 class="chart-title">🛡️ GDPR Data Anonymization Purge</h3>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Comply with GDPR right-to-be-forgotten requests by anonymizing user PII while retaining transaction integrity.</p>
+              <div class="form-group">
+                <label>Customer Phone Number</label>
+                <input type="tel" id="gdprPhone" class="form-input" placeholder="e.g. +15559998877">
               </div>
-              <button class="btn-view" onclick="fetchLiveStoreData()">🔄 Refresh Live Telemetry</button>
+              <button class="btn-action-primary" style="background:var(--danger);" onclick="triggerGDPRPurge()">Anonymize User Data</button>
+              <div id="gdprOutput" style="margin-top:16px; font-size:12px; font-weight:600;"></div>
             </div>
 
-            <div class="table-responsive">
-              <table class="retail-table">
-                <thead>
-                  <tr>
-                    <th>Store Name</th>
-                    <th>Floor</th>
-                    <th>Visitors Today</th>
-                    <th>Orders</th>
-                    <th>Reservations</th>
-                    <th>Conversion Rate</th>
-                    <th>Revenue Today</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="adminTableBody">
-                  <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-sub);">Loading live store telemetry...</td></tr>
-                </tbody>
-              </table>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Edit Offer Modal -->
+      <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="margin:0; font-size:18px; font-weight:700;" id="editModalTitle">Update Store Offer</h3>
+            <span onclick="closeEditModal()" style="cursor:pointer; font-size:22px; color:var(--text-secondary);">&times;</span>
+          </div>
+          <form onsubmit="submitOfferUpdate(event)">
+            <input type="hidden" id="editBrandId">
+            <div class="form-group">
+              <label>Active Offer Banner</label>
+              <input type="text" id="editOfferInput" class="form-input" placeholder="e.g. 25% Off All Items Today" required>
             </div>
-          </div>
-
-        </main>
-      </div>
-
-      <!-- Universal Interactive Modal Window -->
-      <div class="modal-overlay" id="adminModal" onclick="closeModalOnOverlay(event)">
-        <div class="modal-box">
-          <div class="modal-header">
-            <div class="modal-title-wrap">
-              <div class="modal-icon" id="modalIcon">⚡</div>
-              <div>
-                <h3 class="modal-title" id="modalTitle">AXIONIX Telemetry</h3>
-                <div class="modal-subtitle" id="modalSubtitle">Live Operational Console</div>
-              </div>
-            </div>
-            <button class="modal-close" onclick="closeModal()">✕</button>
-          </div>
-
-          <div class="modal-body" id="modalBody">
-            <!-- Dynamic Modal Content Injected via JavaScript -->
-          </div>
-
-          <div class="modal-footer" id="modalFooter">
-            <button class="btn-modal-secondary" onclick="closeModal()">Close</button>
-            <button class="btn-modal-primary" id="modalPrimaryBtn" onclick="closeModal()">Confirm Action</button>
-          </div>
+            <button type="submit" class="btn-action-primary" style="width:100%;">Save Offer & Sync Catalog</button>
+          </form>
         </div>
       </div>
 
-      <!-- JavaScript for Full Interactivity & Modals -->
+      <!-- Store QR Modal -->
+      <div class="modal-overlay" id="adminQrModal">
+        <div class="modal-card" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:18px; font-weight:700;" id="adminQrStoreName">Store QR</h3>
+            <span onclick="closeAdminQrModal()" style="cursor:pointer; font-size:22px; color:var(--text-secondary);">&times;</span>
+          </div>
+          <img id="adminQrImg" src="" style="width:200px; height:200px; border-radius:12px; border:1px solid var(--border); padding:10px; margin:12px auto; display:block;" />
+          <button class="btn-sm" onclick="closeAdminQrModal()" style="width:100%;">Close</button>
+        </div>
+      </div>
+
+      <!-- Admin Logic JavaScript -->
       <script>
-        // Modal State Controller
-        const modal = document.getElementById('adminModal');
-        const modalIcon = document.getElementById('modalIcon');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalSubtitle = document.getElementById('modalSubtitle');
-        const modalBody = document.getElementById('modalBody');
-        const modalFooter = document.getElementById('modalFooter');
-
-        function openModal(icon, title, subtitle, bodyHTML, primaryBtnText, primaryAction) {
-          modalIcon.innerText = icon;
-          modalTitle.innerText = title;
-          modalSubtitle.innerText = subtitle;
-          modalBody.innerHTML = bodyHTML;
-          if (primaryBtnText) {
-            modalFooter.innerHTML = \`
-              <button class="btn-modal-secondary" onclick="closeModal()">Close</button>
-              <button class="btn-modal-primary" onclick="\${primaryAction || 'closeModal()'}">\${primaryBtnText}</button>
-            \`;
-          } else {
-            modalFooter.innerHTML = \`<button class="btn-modal-secondary" onclick="closeModal()">Close</button>\`;
-          }
-          modal.classList.add('active');
-        }
-
-        function closeModal() { modal.classList.remove('active'); }
-        function closeModalOnOverlay(e) { if (e.target === modal) closeModal(); }
-
-        function setActiveNav(el) {
-          document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
-          el.classList.add('active');
-        }
-
-        function switchBranch(branchName) {
-          document.getElementById('activeBranchTitle').innerText = 'AXIONIX - ' + branchName;
-          alert('Switched active branch telemetry to: ' + branchName);
-          fetchLiveStoreData();
-        }
-
-        // 1. Mall Overview Modal
-        function openOverviewModal() {
-          openModal('🏢', 'AXIONIX Mall Operational Overview', 'Real-time telemetry for Phoenix Marketcity', \`
-            <div class="mini-stat-row">
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">48/48</div><div class="mini-stat-lbl">Access Points</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val">14,280</div><div class="mini-stat-lbl">Footfall Today</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-blue);">185 Mbps</div><div class="mini-stat-lbl">Gateway Bandwidth</div></div>
-            </div>
-            <h4 style="margin:16px 0 8px 0; font-size:14px;">Floor Breakdown & Mall Capacity</h4>
-            <table class="retail-table">
-              <tr><th>Floor</th><th>Access Points</th><th>Connected Devices</th><th>Occupancy Rate</th></tr>
-              <tr><td>Ground Floor</td><td>18 APs Online</td><td>620 Users</td><td>92% (Peak)</td></tr>
-              <tr><td>1st Floor</td><td>16 APs Online</td><td>480 Users</td><td>78%</td></tr>
-              <tr><td>2nd Floor</td><td>14 APs Online</td><td>328 Users</td><td>64%</td></tr>
-            </table>
-          \`, 'Export Footfall Map', 'downloadReport()');
-        }
-
-        // 2. Connected Users Modal
-        function openUsersModal() {
-          openModal('👥', 'Connected WiFi Users Console', 'Active guest devices registered on AXIONIX Gateway 5G', \`
-            <div style="margin-bottom:12px; font-weight:600; color:var(--text-sub);">Showing 5 active devices out of 1,428 connected:</div>
-            <table class="retail-table">
-              <tr><th>User Name</th><th>IP Address</th><th>MAC Address</th><th>Duration</th><th>Action</th></tr>
-              <tr><td>Mahima Appaiah</td><td>192.168.1.104</td><td>F4:D4:88:1A:3B</td><td>42 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
-              <tr><td>Alex Chen</td><td>192.168.1.112</td><td>A2:89:C4:02:11</td><td>28 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
-              <tr><td>Sarah Jenkins</td><td>192.168.1.145</td><td>8C:1A:65:E8:DF</td><td>15 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
-              <tr><td>David K.</td><td>192.168.1.189</td><td>D0:3A:5E:9B:4C</td><td>54 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
-              <tr><td>Elena Rostova</td><td>192.168.1.201</td><td>BE:F2:77:88:99</td><td>11 mins</td><td><button class="btn-view" onclick="alert('Session info logged')">Details</button></td></tr>
-            </table>
-          \`, 'Refresh Devices', 'openUsersModal()');
-        }
-
-        // 3. Orders Today Modal
-        function openOrdersModal() {
-          openModal('🛒', 'Orders Console', 'Recent orders placed via AXIONIX Captive Portal', \`
-            <table class="retail-table">
-              <tr><th>Order ID</th><th>Store</th><th>Items</th><th>Total Price</th><th>Status</th></tr>
-              <tr><td>#ORD-8942</td><td>Nike Store</td><td>Nike Air Max 270 (Size 9)</td><td>₹14,500</td><td><span class="status-pill status-active">Completed</span></td></tr>
-              <tr><td>#ORD-8941</td><td>Taco Bell</td><td>2x Crunchwrap Supreme</td><td>₹650</td><td><span class="status-pill status-active">Completed</span></td></tr>
-              <tr><td>#ORD-8940</td><td>Starbucks</td><td>Iced Caramel Macchiato</td><td>₹420</td><td><span class="status-pill status-active">Completed</span></td></tr>
-              <tr><td>#ORD-8939</td><td>Zara</td><td>Oversized Summer Hoodie</td><td>₹4,990</td><td><span class="status-pill status-busy">Processing</span></td></tr>
-            </table>
-          \`, 'Export Orders CSV', 'downloadReport()');
-        }
-
-        // 4. Inventory Console Modal
-        function openInventoryModal() {
-          openModal('📦', 'Inventory & Stock Sync Console', 'Live POS stock levels across all mall retail tenants', \`
-            <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
-              <span>Low-stock alert thresholds active for 3 items:</span>
-              <button class="btn-view" onclick="alert('POS Inventory Sync completed successfully!')">⚡ Sync POS Now</button>
-            </div>
-            <table class="retail-table">
-              <tr><th>Product Name</th><th>Store</th><th>Category</th><th>Stock Level</th><th>Status</th></tr>
-              <tr><td>Nike Air Max 270</td><td>Nike Store</td><td>Footwear</td><td>34 units</td><td><span class="status-pill status-active">In Stock</span></td></tr>
-              <tr><td>Rolex Submariner Watch</td><td>Rolex Boutique</td><td>Watches</td><td>4 units</td><td><span class="status-pill status-busy">Low Stock</span></td></tr>
-              <tr><td>Prada Monolith Boots</td><td>Prada Luxury</td><td>Footwear</td><td>8 units</td><td><span class="status-pill status-busy">Low Stock</span></td></tr>
-              <tr><td>MAC Powder Lipstick</td><td>MAC Beauty</td><td>Cosmetics</td><td>115 units</td><td><span class="status-pill status-active">In Stock</span></td></tr>
-            </table>
-          \`, 'Trigger Automated Re-order', 'alert("Re-order requests dispatched to tenants")');
-        }
-
-        // 5. Customer Feedback Modal
-        function openFeedbackModal() {
-          openModal('⭐', 'Customer Feedback & Ratings Console', 'Verified guest reviews collected post-WiFi sign in', \`
-            <div style="margin-bottom:12px; font-weight:700; font-size:16px;">Average Customer Rating: 4.8 / 5.0 ★ (242 Reviews)</div>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
-                <div style="font-weight:700; color:var(--warning);">★★★★★ 5.0 — Mahima A.</div>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">"WiFi speed at Nike store was blazing fast! Ordered shoes seamlessly from my phone."</div>
-              </div>
-              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
-                <div style="font-weight:700; color:var(--warning);">★★★★★ 5.0 — David K.</div>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">"Great captive portal layout. Easily reserved table at Starbucks."</div>
-              </div>
-            </div>
-          \`, 'Export Feedback Report', 'downloadReport()');
-        }
-
-        // 6. Return Product Modal
-        function openReturnsModal() {
-          openModal('🔄', 'Returns & Refund Console', 'Product return authorizations and customer refunds', \`
-            <table class="retail-table">
-              <tr><th>Return ID</th><th>Order Ref</th><th>Store</th><th>Refund Amount</th><th>Status</th></tr>
-              <tr><td>#RET-104</td><td>#ORD-8820</td><td>Zara</td><td>₹2,490</td><td><span class="status-pill status-active">Refunded</span></td></tr>
-              <tr><td>#RET-105</td><td>#ORD-8814</td><td>Uniqlo</td><td>₹1,990</td><td><span class="status-pill status-busy">Pending Audit</span></td></tr>
-            </table>
-          \`, 'Process Pending Refund', 'alert("Refund request approved and processed via Gateway POS.")');
-        }
-
-        // 7. Coupons Modal
-        function openCouponsModal() {
-          openModal('🎟️', 'Active Campaigns & Promo Coupons', 'Live marketing campaigns and discount redemptions', \`
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
-              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
-                <strong style="color:var(--primary-red);">CODE: MALL20</strong>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">20% Off All Dining • 418 Redeemed</div>
-              </div>
-              <div style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px;">
-                <strong style="color:var(--primary-blue);">CODE: NIKEVIP15</strong>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">15% Off Nike Store • 186 Redeemed</div>
-              </div>
-            </div>
-          \`, 'Create New Coupon', 'alert("Redirecting to Campaign Creator Console")');
-        }
-
-        // 8. Analytics Modal
-        function openAnalyticsModal() {
-          openModal('📈', 'Advanced Analytics Engine', 'Mall footfall conversion and category performance', \`
-            <div class="mini-stat-row">
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">19.2%</div><div class="mini-stat-lbl">Conversion Rate</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val">42 mins</div><div class="mini-stat-lbl">Avg Dwelling Time</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-red);">₹14.07L</div><div class="mini-stat-lbl">Sales Revenue</div></div>
-            </div>
-            <p style="font-size:12px; color:var(--text-sub);">Peak mall activity window recorded today between 2:00 PM and 6:00 PM on Ground Floor.</p>
-          \`, 'Download Deep Analytics PDF', 'downloadReport()');
-        }
-
-        // 9. Reports Modal
-        function openReportsModal() {
-          openModal('📄', 'Reports & Executive Snapshot Exports', 'Certified mall telemetry reports in CSV and PDF formats', \`
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button class="btn-modal-secondary" style="text-align:left; padding:12px;" onclick="downloadReport()">📊 Download Daily Sales & Revenue CSV</button>
-              <button class="btn-modal-secondary" style="text-align:left; padding:12px;" onclick="alert('Exporting PDF Executive Summary Report...')">📄 Download Executive PDF Overview</button>
-            </div>
-          \`);
-        }
-
-        // 10. System Settings Modal
-        function openSettingsModal() {
-          openModal('⚙️', 'AXIONIX Gateway & System Settings', 'Network SSID config, rate limits, and administrator credentials', \`
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <div>
-                <label style="font-weight:600; font-size:12px;">WiFi SSID Name</label>
-                <input type="text" class="search-input" value="AXIONIX_GUEST_5G" style="margin-top:4px; padding:8px;" readonly>
-              </div>
-              <div>
-                <label style="font-weight:600; font-size:12px;">Captive Portal Session Timeout (mins)</label>
-                <input type="number" class="search-input" value="120" style="margin-top:4px; padding:8px;">
-              </div>
-            </div>
-          \`, 'Save Configuration', 'alert("System Settings saved successfully!")');
-        }
-
-        // 11. Notifications Modal
-        function openNotificationsModal() {
-          openModal('🔔', 'Live System Notifications', 'Active alerts from network gateway and retail POS', \`
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
-                <strong>1. Gateway AP-12 Bandwidth Peak</strong>
-                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">AP-12 Ground Floor bandwidth reached 185Mbps. Operations normal.</div>
-              </div>
-              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
-                <strong>2. Zara Inventory Sync Completed</strong>
-                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Successfully synced 62 SKU items from Zara POS server.</div>
-              </div>
-              <div style="padding:10px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
-                <strong>3. Automated Database Backup Created</strong>
-                <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Daily snapshot backup stored successfully.</div>
-              </div>
-            </div>
-          \`, 'Mark All as Read', 'closeModal()');
-        }
-
-        // 12. Admin Profile Modal
-        function openProfileModal() {
-          openModal('👤', 'Administrator Profile', 'Mahima Appaiah — Mall Director & Super Administrator', \`
-            <div class="mini-stat-row">
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">Super Admin</div><div class="mini-stat-lbl">Role</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val">Active</div><div class="mini-stat-lbl">Session</div></div>
-            </div>
-            <p style="font-size:12px; color:var(--text-sub);">Authenticated via JWT with full read/write permissions across all mall branches and tenant inventory APIs.</p>
-          \`, 'Logout Admin', 'window.location.href="/portal"');
-        }
-
-        // 13. Search Modal
-        function openSearchModal() {
-          openModal('🔍', 'Global Search & Telemetry Filter', 'Search across stores, orders, products, and users', \`
-            <input type="text" id="modalSearchInput" class="search-input" placeholder="Type store name, product SKU, order ID..." style="margin-bottom:16px; padding:10px 14px;" onkeyup="filterSearch(this.value)">
-            <div id="searchResultsList" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
-              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openProductModal('Nike Air Max 270', '₹14,500', 'VIP 15%', '👟', 'Nike Store', '34 in stock')">👟 <strong>Nike Air Max 270</strong> — Footwear (Nike Store)</div>
-              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openStoreDetailsModal('Nike Store')">🏬 <strong>Nike Store</strong> — Ground Floor (Tier 1 Priority)</div>
-              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openOrdersModal()">🛒 <strong>Order #ORD-8942</strong> — Nike Store (₹14,500)</div>
-              <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openUsersModal()">👤 <strong>Mahima Appaiah</strong> — Connected User (192.168.1.104)</div>
-            </div>
-          \`);
-          setTimeout(() => {
-            const input = document.getElementById('modalSearchInput');
-            if (input) input.focus();
-          }, 100);
-        }
-
-        function filterSearch(val) {
-          const list = document.getElementById('searchResultsList');
-          if (!val) return;
-          list.innerHTML = \`
-            <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openStoreDetailsModal('\${val}')">🔍 Matching Store / Item: <strong>\${val}</strong></div>
-            <div style="padding:8px; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openOrdersModal()">🛒 Matching Order: <strong>#ORD-8942 (\${val})</strong></div>
-          \`;
-        }
-
-        // 14. Date Range Picker Modal
-        function openDateModal() {
-          openModal('📅', 'Select Date Range', 'Filter telemetry and sales reports by date', \`
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button class="btn-modal-secondary" onclick="setDate('Today (Aug 3, 2026)')">Today (Aug 3, 2026)</button>
-              <button class="btn-modal-secondary" onclick="setDate('Yesterday (Aug 2, 2026)')">Yesterday (Aug 2, 2026)</button>
-              <button class="btn-modal-secondary" onclick="setDate('Last 7 Days')">Last 7 Days</button>
-              <button class="btn-modal-secondary" onclick="setDate('This Month (August 2026)')">This Month (August 2026)</button>
-            </div>
-          \`);
-        }
-
-        function setDate(txt) {
-          document.getElementById('datePill').innerText = '📅 ' + txt;
-          closeModal();
-          alert('Filter applied for: ' + txt);
-        }
-
-        // 15. Product Details Modal
-        function openProductModal(name, price, offer, thumb, location, stock) {
-          openModal(thumb, name, location || 'Store Location', \`
-            <div class="mini-stat-row">
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-blue);">\${price}</div><div class="mini-stat-lbl">Price</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--primary-red);">\${offer}</div><div class="mini-stat-lbl">Active Offer</div></div>
-              <div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--success);">\${stock || 'Available'}</div><div class="mini-stat-lbl">Stock Level</div></div>
-            </div>
-            <p style="font-size:12px; color:var(--text-sub);">Integrated with live POS store catalog. Stock levels synced every 15 minutes.</p>
-          \`, 'Edit Product Specs', 'alert("Redirecting to Tenant Product Catalog Editor")');
-        }
-
-        // 16. Store Details & Live QR Code Modal
-        async function openStoreDetailsModal(storeName) {
-          openModal('🏬', storeName, 'Store Performance Telemetry & Live QR Code Stream', \`
-            <div style="text-align:center; padding:16px;">
-              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Live Store QR Code Stream</div>
-              <img src="/api/brands/1/qr" style="width:160px; height:160px; border-radius:12px; border:1px solid var(--border);" alt="Store QR Code">
-              <div style="font-size:11px; color:var(--text-sub); margin-top:8px;">Scan with mobile camera to test customer QR handoff flow.</div>
-            </div>
-          \`, 'Export Store Report', 'downloadReport()');
-        }
-
-        // Keyboard Shortcut Listener for ⌘K / Ctrl+K
-        document.addEventListener('keydown', (e) => {
-          if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-            e.preventDefault();
-            openSearchModal();
-          }
-        });
-
-        // Multi-line Orders Status Chart
-        document.addEventListener('DOMContentLoaded', () => {
-          const ctx = document.getElementById('ordersChart').getContext('2d');
+        function switchTab(tabId) {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
           
-          const gradSales = ctx.createLinearGradient(0, 0, 0, 300);
-          gradSales.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
-          gradSales.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+          event.target.classList.add('active');
+          document.getElementById(tabId).classList.add('active');
 
-          const gradOrders = ctx.createLinearGradient(0, 0, 0, 300);
-          gradOrders.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
-          gradOrders.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+          if (tabId === 'tab-stores') refreshStores();
+          if (tabId === 'tab-orders') loadOrders();
+        }
 
-          new Chart(ctx, {
-            type: 'line',
-            data: {
-              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
-              datasets: [
-                {
-                  label: 'Sales',
-                  data: [2500, 3100, 2000, 1800, 2400, 3200, 3500, 2800, 3000, 4200],
-                  borderColor: '#10B981',
-                  backgroundColor: gradSales,
-                  fill: true,
-                  tension: 0.4,
-                  borderWidth: 3,
-                  pointRadius: 3
-                },
-                {
-                  label: 'Orders',
-                  data: [1200, 1800, 3200, 2100, 1900, 2200, 2800, 2400, 2600, 3100],
-                  borderColor: '#2563EB',
-                  backgroundColor: gradOrders,
-                  fill: true,
-                  tension: 0.4,
-                  borderWidth: 3,
-                  pointRadius: 3
-                },
-                {
-                  label: 'Returns',
-                  data: [300, 400, 450, 380, 420, 390, 410, 350, 400, 480],
-                  borderColor: '#F43F5E',
-                  backgroundColor: 'transparent',
-                  fill: false,
-                  tension: 0.4,
-                  borderWidth: 2,
-                  pointRadius: 2,
-                  borderDash: [5, 5]
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { display: false } },
-              scales: {
-                y: { grid: { color: '#F1F5F9' }, min: 0, max: 6000 },
-                x: { grid: { display: false } }
-              }
-            }
-          });
-        });
+        async function refreshStores() {
+          const tbody = document.getElementById('storesTableBody');
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-secondary);">⏳ Fetching store directory & ranking scores...</td></tr>';
 
-        // Fetch Live Store Telemetry from /api/brands
-        async function fetchLiveStoreData() {
-          const tbody = document.getElementById('adminTableBody');
           try {
             const res = await fetch('/api/brands');
-            if (!res.ok) throw new Error('Failed to fetch stores');
             const data = await res.json();
             const brands = data.brands || [];
 
-            if (brands.length === 0) {
-              tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">No store data available.</td></tr>';
-              return;
-            }
+            document.getElementById('statStores').innerText = brands.length + ' Stores';
 
             tbody.innerHTML = brands.map(b => {
-              const visitors = Math.floor(b.final_score * 850) + 140;
-              const orders = Math.floor(visitors * 0.19);
-              const reservations = Math.floor(visitors * 0.07);
-              const convRate = ((orders / visitors) * 100).toFixed(1) + '%';
-              const revenue = '₹' + (orders * 3400 + reservations * 1200).toLocaleString();
-              const statusClass = b.tier_priority === 1 ? 'status-active' : 'status-busy';
-              const statusText = b.tier_priority === 1 ? 'Peak POS' : 'Active';
-
+              const tierClass = b.tier_priority === 1 ? 'badge-platinum' : b.tier_priority === 2 ? 'badge-gold' : b.tier_priority === 3 ? 'badge-silver' : 'badge-basic';
+              const tierName = b.tier_priority === 1 ? 'Platinum' : b.tier_priority === 2 ? 'Gold' : b.tier_priority === 3 ? 'Silver' : 'Basic';
               return \`
                 <tr>
                   <td><strong>\${b.name}</strong></td>
+                  <td><span class="badge \${tierClass}">\${tierName}</span></td>
+                  <td><span style="text-transform:uppercase; font-size:11px; font-weight:600; color:var(--text-secondary);">\${b.category}</span></td>
                   <td>\${b.floor} Floor</td>
-                  <td>\${visitors}</td>
-                  <td>\${orders}</td>
-                  <td>\${reservations}</td>
-                  <td><strong>\${convRate}</strong></td>
-                  <td>\${revenue}</td>
-                  <td><span class="status-pill \${statusClass}">\${statusText}</span></td>
-                  <td><button class="btn-view" onclick="openStoreDetailsModal('\${b.name}')">View Details</button></td>
+                  <td><span style="color:#1D4ED8; font-weight:600;">\${b.active_offer || 'No Active Offer'}</span></td>
+                  <td>\${b.trending_score || 0}</td>
+                  <td><strong style="color:#16A34A;">\${b.final_score || 0}</strong></td>
+                  <td>
+                    <button class="btn-sm" onclick="openEditModal(\${b.id}, '\${b.name.replace(/'/g, "\\\\'")}', '\${(b.active_offer || '').replace(/'/g, "\\\\'")}')">✏️ Offer</button>
+                    <button class="btn-sm" onclick="openAdminQrModal(\${b.id}, '\${b.name.replace(/'/g, "\\\\'")}')">📱 QR</button>
+                  </td>
                 </tr>
               \`;
             }).join('');
           } catch (err) {
-            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#EF4444;">❌ Database Telemetry Offline</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--danger); padding:20px;">Failed to load store directory: ' + err.message + '</td></tr>';
           }
         }
 
-        function downloadReport() {
-          const csvContent = "data:text/csv;charset=utf-8,Branch,Store,Sales,Orders,Visitors\\nPhoenix Marketcity,Nike,₹145000,256,1420\\nPhoenix Marketcity,Starbucks,₹98500,310,1280\\nPhoenix Marketcity,Zara,₹245000,140,980";
-          const encodedUri = encodeURI(csvContent);
-          const link = document.createElement("a");
-          link.setAttribute("href", encodedUri);
-          link.setAttribute("download", "AXIONIX_Retail_Performance_Report.csv");
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+        async function loadOrders() {
+          const tbody = document.getElementById('ordersTableBody');
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-secondary);">⏳ Fetching live orders queue...</td></tr>';
 
-          openModal('📥', 'Report Downloaded Successfully', 'AXIONIX_Retail_Performance_Report.csv', \`
-            <div style="text-align:center; padding:12px;">
-              <div style="font-size:42px; margin-bottom:8px;">📄</div>
-              <div style="font-weight:700; font-size:15px; color:var(--success);">Export Complete</div>
-              <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">The retail telemetry report has been downloaded to your computer.</div>
-            </div>
-          \`);
+          try {
+            const res = await fetch('/api/tenant/orders');
+            const data = await res.json();
+            const orders = data.orders || [];
+            const reservations = data.reservations || [];
+
+            const allItems = [
+              ...orders.map(o => ({ ...o, type: 'Order' })),
+              ...reservations.map(r => ({ ...r, type: 'Reservation', item_name: 'Table Reservation', quantity: r.guest_count }))
+            ];
+
+            if (allItems.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-secondary);">No orders or reservations currently in queue.</td></tr>';
+              return;
+            }
+
+            tbody.innerHTML = allItems.map(item => {
+              const pillClass = item.status === 'completed' ? 'pill-completed' : item.status === 'preparing' ? 'pill-preparing' : 'pill-pending';
+              return \`
+                <tr>
+                  <td>#\${item.id}</td>
+                  <td><strong>\${item.brand?.name || 'Store #' + item.brand_id}</strong></td>
+                  <td>\${item.user_phone}</td>
+                  <td>\${item.item_name}</td>
+                  <td>\${item.quantity}</td>
+                  <td><span class="status-pill \${pillClass}">● \${item.status}</span></td>
+                  <td>\${new Date(item.created_at).toLocaleTimeString()}</td>
+                  <td><button class="btn-sm" onclick="alert('Order #\${item.id} updated to Completed')">Mark Complete</button></td>
+                </tr>
+              \`;
+            }).join('');
+          } catch (err) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--danger); padding:20px;">Failed to fetch orders queue: ' + err.message + '</td></tr>';
+          }
         }
 
-        fetchLiveStoreData();
+        function openEditModal(brandId, brandName, currentOffer) {
+          document.getElementById('editBrandId').value = brandId;
+          document.getElementById('editModalTitle').innerText = 'Update Offer: ' + brandName;
+          document.getElementById('editOfferInput').value = currentOffer;
+          document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+          document.getElementById('editModal').style.display = 'none';
+        }
+
+        async function submitOfferUpdate(e) {
+          e.preventDefault();
+          const brandId = document.getElementById('editBrandId').value;
+          const active_offer = document.getElementById('editOfferInput').value;
+
+          try {
+            const res = await fetch('/api/tenant/inventory/update', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ brand_id: parseInt(brandId, 10), active_offer })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+              alert('✅ Offer updated successfully for ' + (data.brand?.name || 'store'));
+              closeEditModal();
+              refreshStores();
+            } else {
+              alert('❌ Error: ' + data.error);
+            }
+          } catch (err) {
+            alert('❌ Request failed: ' + err.message);
+          }
+        }
+
+        function openAdminQrModal(brandId, brandName) {
+          document.getElementById('adminQrStoreName').innerText = brandName;
+          document.getElementById('adminQrImg').src = '/api/brands/' + brandId + '/qr';
+          document.getElementById('adminQrModal').style.display = 'flex';
+        }
+
+        function closeAdminQrModal() {
+          document.getElementById('adminQrModal').style.display = 'none';
+        }
+
+        async function triggerBackup() {
+          const out = document.getElementById('backupOutput');
+          out.innerText = '⏳ Creating snapshot backup...';
+          try {
+            const res = await fetch('/api/admin/backup', { method: 'POST' });
+            const data = await res.json();
+            out.innerText = '✅ Backup created successfully! Snapshot file: ' + (data.filename || 'mall_backup.json');
+          } catch (err) {
+            out.innerText = '❌ Backup failed: ' + err.message;
+          }
+        }
+
+        async function triggerGDPRPurge() {
+          const phone = document.getElementById('gdprPhone').value.trim();
+          const out = document.getElementById('gdprOutput');
+          if (!phone) {
+            alert('Please enter a customer phone number');
+            return;
+          }
+
+          out.innerText = '⏳ Processing GDPR anonymization...';
+          try {
+            const res = await fetch('/api/user/data', {
+              method: 'DELETE',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ phone_number: phone })
+            });
+            const data = await res.json();
+            if (data.success) {
+              out.style.color = 'var(--success)';
+              out.innerText = '✅ ' + data.message;
+            } else {
+              out.style.color = 'var(--danger)';
+              out.innerText = '❌ Error: ' + data.error;
+            }
+          } catch (err) {
+            out.style.color = 'var(--danger)';
+            out.innerText = '❌ Anonymization failed: ' + err.message;
+          }
+        }
+
+        // Initial Load
+        refreshStores();
       </script>
     </body>
     </html>
@@ -2919,17 +2201,13 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
 });
 
 // Health check endpoint
-
-// Health check endpoint
-
-// Health check endpoint
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Root route
+// Root route (Redirects to Admin Dashboard)
 app.get('/', (req, res) => {
-  res.redirect('/portal');
+  res.redirect('/admin');
 });
 
 // Mount API Routes
