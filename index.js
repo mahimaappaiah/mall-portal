@@ -1290,13 +1290,15 @@ process.on('SIGINT', async () => {
   process.exit(0);
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(`🚀 Mall Captive Portal Backend running on port ${PORT}`);
-  console.log(`🌐 Base URL: http://localhost:${PORT}`);
-  console.log(`🔒 Network Gateway Middleware: Active`);
-  console.log(`=======================================================`);
-});
+// Start Server (Only when not running in Vercel Serverless environment)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`=======================================================`);
+    console.log(`🚀 Mall Captive Portal Backend running on port ${PORT}`);
+    console.log(`🌐 Base URL: http://localhost:${PORT}`);
+    console.log(`🔒 Network Gateway Middleware: Active`);
+    console.log(`=======================================================`);
+  });
+}
 
 module.exports = app;
