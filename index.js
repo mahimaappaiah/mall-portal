@@ -1257,7 +1257,7 @@ app.get('/discovery', (req, res) => {
   `);
 });
 
-// Premium AXIONIX Smart Mall Enterprise Admin Dashboard Route
+// Premium AXIONIX Smart Mall Retail Enterprise Admin Dashboard Route
 app.get(['/admin', '/admin/dashboard'], (req, res) => {
   res.setHeader('Content-Type', 'text/html');
   res.send(`
@@ -1266,7 +1266,7 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>AXIONIX Smart Mall — Admin Dashboard</title>
+      <title>AXIONIX Retail Dashboard — Smart Mall Enterprise</title>
       <!-- Google Fonts & Chart.js -->
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1279,19 +1279,17 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           --sidebar-bg: #FFFFFF;
           --card-bg: #FFFFFF;
           --border: #E2E8F0;
-          --primary: #2563EB;
-          --primary-hover: #1D4ED8;
-          --primary-light: #EFF6FF;
+          --primary-red: #E11D48;
+          --primary-red-hover: #BE123C;
+          --primary-red-light: #FFF1F2;
+          --primary-blue: #2563EB;
           --success: #10B981;
-          --success-light: #ECFDF5;
           --warning: #F59E0B;
-          --warning-light: #FFFBEB;
-          --danger: #EF4444;
+          --purple: #8B5CF6;
           --text-main: #0F172A;
           --text-sub: #64748B;
-          --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-          --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-          --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+          --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+          --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
         }
 
         * { box-sizing: border-box; }
@@ -1303,453 +1301,680 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           margin: 0;
           padding: 0;
           display: flex;
+          flex-direction: column;
           height: 100vh;
           overflow: hidden;
         }
 
-        /* Left Sidebar */
-        .sidebar {
-          width: 260px;
-          background: var(--sidebar-bg);
-          border-right: 1px solid var(--border);
+        /* Top Header Navbar */
+        .top-navbar {
+          height: 68px;
+          background: #FFFFFF;
+          border-bottom: 1px solid var(--border);
           display: flex;
-          flex-direction: column;
+          align-items: center;
           justify-content: space-between;
-          z-index: 10;
+          padding: 0 24px;
+          z-index: 20;
           flex-shrink: 0;
         }
 
-        .sidebar-header {
-          padding: 24px;
-          border-bottom: 1px solid var(--border);
-        }
-
-        .logo {
+        .brand-header {
           display: flex;
           align-items: center;
-          gap: 10px;
-          font-weight: 800;
-          font-size: 18px;
-          color: var(--text-main);
-          letter-spacing: -0.4px;
+          gap: 12px;
+          width: 240px;
         }
 
-        .logo-icon {
-          width: 36px;
-          height: 36px;
-          background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        .logo-badge {
+          width: 38px;
+          height: 38px;
+          background: var(--primary-red);
+          color: white;
           border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
+          font-weight: 800;
           font-size: 18px;
-          box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+          box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
         }
 
-        .brand-subtitle {
-          font-size: 11px;
-          font-weight: 600;
-          color: var(--primary);
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          margin-top: 4px;
-          display: block;
-        }
-
-        .nav-list {
-          list-style: none;
-          padding: 16px 12px;
-          margin: 0;
-          overflow-y: auto;
-          flex: 1;
-        }
-
-        .nav-item {
-          margin-bottom: 4px;
-        }
-
-        .nav-link {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 10px 14px;
-          border-radius: 8px;
-          color: var(--text-sub);
-          text-decoration: none;
-          font-size: 13px;
-          font-weight: 500;
-          transition: all 0.15s ease;
-        }
-
-        .nav-link:hover {
-          background: var(--bg);
+        .brand-name {
+          font-weight: 800;
+          font-size: 17px;
           color: var(--text-main);
+          letter-spacing: -0.4px;
+          line-height: 1.1;
         }
 
-        .nav-link.active {
-          background: var(--primary-light);
-          color: var(--primary);
-          font-weight: 600;
-        }
-
-        .nav-icon {
-          font-size: 16px;
-          width: 20px;
-          text-align: center;
-        }
-
-        .sidebar-footer {
-          padding: 16px 20px;
-          border-top: 1px solid var(--border);
-          background: #FAFAFA;
-        }
-
-        .user-profile {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .user-avatar {
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: #DBEAFE;
-          color: var(--primary);
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .brand-sub {
+          font-size: 10px;
           font-weight: 700;
-          font-size: 13px;
-        }
-
-        .user-info {
-          flex: 1;
-          overflow: hidden;
-        }
-
-        .user-name {
-          font-size: 13px;
-          font-weight: 600;
-          color: var(--text-main);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .user-role {
-          font-size: 11px;
           color: var(--text-sub);
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
         }
 
-        .btn-logout {
-          background: transparent;
-          border: none;
-          color: var(--text-sub);
-          cursor: pointer;
-          font-size: 14px;
-          padding: 4px;
-        }
-
-        .btn-logout:hover { color: var(--danger); }
-
-        /* Main Content Container */
-        .main-wrapper {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-        }
-
-        /* Top Navigation Header */
-        .topnav {
-          height: 64px;
-          background: var(--card-bg);
-          border-bottom: 1px solid var(--border);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 0 28px;
-          flex-shrink: 0;
-        }
-
-        .search-container {
+        /* Search Bar */
+        .search-wrapper {
           position: relative;
-          width: 320px;
+          width: 440px;
         }
 
         .search-input {
           width: 100%;
-          padding: 8px 14px 8px 36px;
-          background: var(--bg);
-          border: 1px solid var(--border);
-          border-radius: 8px;
+          padding: 10px 42px 10px 40px;
+          background: #F1F5F9;
+          border: 1px solid transparent;
+          border-radius: 10px;
           font-size: 13px;
           outline: none;
           color: var(--text-main);
+          transition: all 0.2s;
         }
 
-        .search-input:focus { border-color: var(--primary); background: #FFFFFF; }
+        .search-input:focus {
+          background: #FFFFFF;
+          border-color: var(--border);
+          box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+        }
 
         .search-icon {
           position: absolute;
-          left: 12px;
+          left: 14px;
           top: 50%;
           transform: translateY(-50%);
           color: var(--text-sub);
-          font-size: 13px;
+          font-size: 14px;
         }
 
-        .topnav-actions {
+        .cmd-k {
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: #FFFFFF;
+          border: 1px solid var(--border);
+          padding: 2px 6px;
+          border-radius: 4px;
+          font-size: 11px;
+          color: var(--text-sub);
+          font-weight: 600;
+        }
+
+        .top-right-actions {
           display: flex;
           align-items: center;
           gap: 16px;
         }
 
-        .badge-pill {
-          background: var(--bg);
+        .date-pill {
+          background: #FFFFFF;
           border: 1px solid var(--border);
-          padding: 6px 12px;
-          border-radius: 999px;
+          padding: 8px 14px;
+          border-radius: 8px;
           font-size: 12px;
-          font-weight: 500;
-          color: var(--text-sub);
+          font-weight: 600;
+          color: var(--text-main);
           display: flex;
           align-items: center;
           gap: 6px;
         }
 
-        .dot-online {
-          width: 7px;
-          height: 7px;
-          background: var(--success);
-          border-radius: 50%;
-          box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
-        }
-
-        /* Scrollable Content Body */
-        .content-body {
-          flex: 1;
-          overflow-y: auto;
-          padding: 28px;
-        }
-
-        /* Welcome Banner */
-        .welcome-banner {
-          background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 24px 28px;
-          margin-bottom: 24px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          box-shadow: var(--shadow-sm);
-        }
-
-        .welcome-title {
-          font-size: 22px;
-          font-weight: 800;
-          color: var(--text-main);
-          margin: 0 0 6px 0;
-          letter-spacing: -0.4px;
-        }
-
-        .welcome-sub {
+        .btn-download-report {
+          background: var(--primary-red);
+          color: white;
+          border: none;
+          padding: 9px 18px;
+          border-radius: 8px;
           font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+          transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-download-report:hover {
+          background: var(--primary-red-hover);
+          transform: translateY(-1px);
+        }
+
+        .icon-btn {
+          background: #FFFFFF;
+          border: 1px solid var(--border);
+          width: 38px;
+          height: 38px;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          position: relative;
+          color: var(--text-main);
+          font-size: 15px;
+        }
+
+        .notif-badge {
+          position: absolute;
+          top: 6px;
+          right: 6px;
+          width: 8px;
+          height: 8px;
+          background: var(--primary-red);
+          border-radius: 50%;
+          border: 2px solid #FFFFFF;
+        }
+
+        .avatar-pill {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: #FFE4E6;
+          color: var(--primary-red);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 13px;
+          cursor: pointer;
+        }
+
+        /* Layout Body */
+        .app-body {
+          flex: 1;
+          display: flex;
+          overflow: hidden;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+          width: 250px;
+          background: var(--sidebar-bg);
+          border-right: 1px solid var(--border);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 20px 14px;
+          flex-shrink: 0;
+          overflow-y: auto;
+        }
+
+        .branch-selector {
+          margin-bottom: 20px;
+        }
+
+        .selector-label {
+          font-size: 10px;
+          font-weight: 700;
           color: var(--text-sub);
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .branch-select {
+          width: 100%;
+          padding: 10px 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #FFFFFF;
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--text-main);
+          outline: none;
+          cursor: pointer;
+        }
+
+        .nav-group-label {
+          font-size: 10px;
+          font-weight: 700;
+          color: var(--text-sub);
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          margin: 16px 0 8px 8px;
+        }
+
+        .sidebar-menu {
+          list-style: none;
+          padding: 0;
           margin: 0;
         }
 
-        .stats-summary-pills {
+        .menu-item {
+          margin-bottom: 4px;
+        }
+
+        .menu-link {
           display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 14px;
+          border-radius: 10px;
+          color: var(--text-sub);
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 500;
+          transition: all 0.15s;
+        }
+
+        .menu-link:hover {
+          background: #F8FAFC;
+          color: var(--text-main);
+        }
+
+        .menu-link.active {
+          background: var(--primary-red-light);
+          color: var(--primary-red);
+          font-weight: 700;
+        }
+
+        .link-left {
+          display: flex;
+          align-items: center;
           gap: 12px;
         }
 
-        .stat-pill {
-          background: #FFFFFF;
-          border: 1px solid var(--border);
-          padding: 8px 16px;
-          border-radius: 10px;
+        .menu-icon {
+          font-size: 16px;
+          width: 20px;
+          text-align: center;
+        }
+
+        .tag-pill {
+          font-size: 10px;
+          font-weight: 700;
+          padding: 2px 7px;
+          border-radius: 999px;
+        }
+
+        .tag-new { background: #FFE4E6; color: var(--primary-red); }
+        .tag-low { background: #FEF3C7; color: #D97706; }
+
+        .profile-widget {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding-top: 16px;
+          border-top: 1px solid var(--border);
+        }
+
+        .profile-avatar {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: #FFE4E6;
+          color: var(--primary-red);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
           font-size: 12px;
+        }
+
+        .profile-name {
+          font-size: 13px;
           font-weight: 600;
           color: var(--text-main);
         }
 
-        /* Metric Cards Grid */
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-          gap: 16px;
-          margin-bottom: 28px;
+        .profile-role {
+          font-size: 11px;
+          color: var(--text-sub);
         }
 
-        .metric-card {
-          background: var(--card-bg);
+        /* Main Dashboard Scrollable Area */
+        .main-content {
+          flex: 1;
+          overflow-y: auto;
+          padding: 24px;
+        }
+
+        /* Dark Branch Banner Card */
+        .branch-banner {
+          background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+          border-radius: 16px;
+          padding: 20px 24px;
+          color: white;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        .banner-left {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .store-icon-box {
+          width: 46px;
+          height: 46px;
+          background: rgba(225, 29, 72, 0.15);
+          border: 1px solid rgba(225, 29, 72, 0.3);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+        }
+
+        .banner-tags {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          margin-bottom: 4px;
+        }
+
+        .banner-tag {
+          font-size: 10px;
+          font-weight: 700;
+          color: #94A3B8;
+          text-transform: uppercase;
+          letter-spacing: 0.6px;
+        }
+
+        .pos-online-pill {
+          background: rgba(16, 185, 129, 0.15);
+          color: #34D399;
+          border: 1px solid rgba(16, 185, 129, 0.3);
+          padding: 2px 8px;
+          border-radius: 999px;
+          font-size: 10px;
+          font-weight: 700;
+        }
+
+        .branch-title {
+          font-size: 22px;
+          font-weight: 800;
+          margin: 0;
+          letter-spacing: -0.4px;
+        }
+
+        .banner-right {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .footfall-info {
+          text-align: right;
+          font-size: 13px;
+          color: #94A3B8;
+        }
+
+        .footfall-info strong {
+          font-size: 16px;
+          color: white;
+        }
+
+        .btn-live-analytics {
+          background: #FFFFFF;
+          color: #0F172A;
+          border: none;
+          padding: 10px 18px;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.2s;
+        }
+
+        .btn-live-analytics:hover { background: #F1F5F9; }
+
+        /* 5 Stat Cards Row */
+        .stat-cards-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+          margin-bottom: 24px;
+        }
+
+        @media (max-width: 1200px) {
+          .stat-cards-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        }
+
+        .stat-card {
+          background: #FFFFFF;
           border: 1px solid var(--border);
           border-radius: 14px;
-          padding: 18px 20px;
+          padding: 18px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
           box-shadow: var(--shadow-sm);
           transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .metric-card:hover {
+        .stat-card:hover {
           transform: translateY(-2px);
           box-shadow: var(--shadow-md);
-          border-color: #CBD5E1;
         }
 
-        .metric-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 12px;
-        }
-
-        .metric-title {
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-sub);
-          text-transform: uppercase;
-          letter-spacing: 0.4px;
-        }
-
-        .metric-icon-box {
-          width: 32px;
-          height: 32px;
-          border-radius: 8px;
-          background: var(--primary-light);
-          color: var(--primary);
+        .stat-icon-wrapper {
+          width: 42px;
+          height: 42px;
+          border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 14px;
+          font-size: 18px;
+          flex-shrink: 0;
         }
 
-        .metric-value {
-          font-size: 26px;
-          font-weight: 800;
-          color: var(--text-main);
-          margin: 0 0 6px 0;
-          letter-spacing: -0.6px;
+        .icon-sales { background: #ECFDF5; color: #10B981; }
+        .icon-orders { background: #EFF6FF; color: #2563EB; }
+        .icon-products { background: #F3E8FF; color: #8B5CF6; }
+        .icon-customers { background: #FFF7ED; color: #F97316; }
+        .icon-feedback { background: #FEF3C7; color: #D97706; }
+
+        .stat-info {
+          flex: 1;
         }
 
-        .metric-footer {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .change-pill {
+        .stat-lbl {
           font-size: 11px;
           font-weight: 600;
-          color: var(--success);
-          background: var(--success-light);
-          padding: 2px 8px;
-          border-radius: 6px;
+          color: var(--text-sub);
+          margin-bottom: 4px;
         }
 
-        /* Charts Layout */
-        .charts-row {
+        .stat-num {
+          font-size: 20px;
+          font-weight: 800;
+          color: var(--text-main);
+          margin: 0;
+          letter-spacing: -0.4px;
+        }
+
+        /* Analytics & Top Products Grid */
+        .analytics-grid {
           display: grid;
-          grid-template-columns: 2fr 1fr;
+          grid-template-columns: 1.8fr 1.2fr;
           gap: 20px;
-          margin-bottom: 28px;
+          margin-bottom: 24px;
         }
 
         @media (max-width: 1100px) {
-          .charts-row { grid-template-columns: 1fr; }
+          .analytics-grid { grid-template-columns: 1fr; }
         }
 
-        .chart-card {
-          background: var(--card-bg);
+        .content-card {
+          background: #FFFFFF;
           border: 1px solid var(--border);
           border-radius: 16px;
           padding: 22px;
           box-shadow: var(--shadow-sm);
         }
 
-        .card-title {
-          font-size: 15px;
-          font-weight: 700;
-          color: var(--text-main);
-          margin: 0 0 18px 0;
+        .card-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          margin-bottom: 18px;
         }
 
-        .chart-container {
+        .card-title-group h3 {
+          font-size: 16px;
+          font-weight: 800;
+          margin: 0 0 2px 0;
+          color: var(--text-main);
+        }
+
+        .card-sub {
+          font-size: 12px;
+          color: var(--text-sub);
+        }
+
+        .chart-legend {
+          display: flex;
+          gap: 14px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .legend-item {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        .chart-wrapper {
           position: relative;
-          height: 280px;
+          height: 300px;
           width: 100%;
         }
 
-        /* Two Column Grid for Store Table & Feed */
-        .section-grid {
+        /* Top Products Grid */
+        .month-select {
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--text-main);
+          background: #FFFFFF;
+          outline: none;
+        }
+
+        .products-grid {
           display: grid;
-          grid-template-columns: 2fr 1fr;
-          gap: 20px;
-          margin-bottom: 28px;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
         }
 
-        @media (max-width: 1100px) {
-          .section-grid { grid-template-columns: 1fr; }
+        .product-card {
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 12px;
+          display: flex;
+          gap: 12px;
+          align-items: center;
         }
 
-        /* Table Styling */
-        .table-responsive {
-          overflow-x: auto;
+        .product-thumb {
+          width: 48px;
+          height: 48px;
+          border-radius: 8px;
+          background: #FFFFFF;
+          border: 1px solid var(--border);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+          flex-shrink: 0;
         }
 
-        .data-table {
+        .product-details {
+          flex: 1;
+          overflow: hidden;
+        }
+
+        .product-name {
+          font-size: 12px;
+          font-weight: 700;
+          color: var(--text-main);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin-bottom: 2px;
+        }
+
+        .product-price {
+          font-size: 13px;
+          font-weight: 800;
+          color: var(--primary-blue);
+        }
+
+        .product-offer {
+          font-size: 10px;
+          font-weight: 700;
+          color: var(--text-sub);
+          margin-top: 2px;
+        }
+
+        /* Lower Row: Table & Recent Orders */
+        .table-card {
+          background: #FFFFFF;
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 22px;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .table-responsive { overflow-x: auto; }
+
+        .retail-table {
           width: 100%;
           border-collapse: collapse;
           text-align: left;
           font-size: 13px;
         }
 
-        .data-table th {
+        .retail-table th {
           padding: 12px 14px;
           font-size: 11px;
           font-weight: 700;
           color: var(--text-sub);
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 0.6px;
           border-bottom: 1px solid var(--border);
           background: #FAFAFA;
         }
 
-        .data-table td {
+        .retail-table td {
           padding: 14px;
           border-bottom: 1px solid var(--border);
           color: var(--text-main);
           vertical-align: middle;
         }
 
-        .data-table tr:hover { background: #F8FAFC; }
+        .retail-table tr:hover { background: #F8FAFC; }
 
-        .store-cell {
-          font-weight: 600;
-          color: var(--text-main);
-        }
-
-        .status-badge {
+        .status-pill {
           font-size: 11px;
-          font-weight: 600;
+          font-weight: 700;
           padding: 3px 8px;
           border-radius: 6px;
         }
 
-        .badge-active { background: var(--success-light); color: var(--success); }
-        .badge-busy { background: var(--warning-light); color: var(--warning); }
+        .status-active { background: #ECFDF5; color: #10B981; }
+        .status-busy { background: #FEF3C7; color: #D97706; }
 
-        .btn-sm {
+        .btn-view {
           padding: 6px 12px;
           font-size: 12px;
           font-weight: 600;
-          background: var(--bg);
+          background: #FFFFFF;
           border: 1px solid var(--border);
           border-radius: 6px;
           color: var(--text-main);
@@ -1757,561 +1982,394 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
           transition: all 0.2s;
         }
 
-        .btn-sm:hover { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* Activity Feed */
-        .feed-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          max-height: 380px;
-          overflow-y: auto;
-        }
-
-        .feed-item {
-          padding: 12px 0;
-          border-bottom: 1px solid var(--border);
-          display: flex;
-          align-items: flex-start;
-          gap: 12px;
-        }
-
-        .feed-item:last-child { border-bottom: none; }
-
-        .feed-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: var(--primary);
-          margin-top: 6px;
-          flex-shrink: 0;
-        }
-
-        .feed-text {
-          font-size: 12px;
-          color: var(--text-main);
-          line-height: 1.4;
-        }
-
-        .feed-time {
-          font-size: 11px;
-          color: var(--text-sub);
-          margin-top: 2px;
-        }
-
-        /* Health & Campaign Row */
-        .info-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
-          margin-bottom: 28px;
-        }
-
-        @media (max-width: 900px) {
-          .info-row { grid-template-columns: 1fr; }
-        }
-
-        .health-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-          gap: 12px;
-        }
-
-        .health-card {
-          background: var(--bg);
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          padding: 12px;
-          text-align: center;
-        }
-
-        .health-val {
-          font-size: 18px;
-          font-weight: 700;
-          color: var(--text-main);
-        }
-
-        .health-lbl {
-          font-size: 11px;
-          color: var(--text-sub);
-          margin-top: 4px;
-        }
-
-        /* Export Bar */
-        .export-bar {
-          background: var(--card-bg);
-          border: 1px solid var(--border);
-          border-radius: 14px;
-          padding: 16px 24px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 12px;
-        }
-
-        .export-btns {
-          display: flex;
-          gap: 10px;
-        }
-
-        .btn-action {
-          background: var(--primary);
+        .btn-view:hover {
+          background: var(--primary-red);
           color: white;
-          border: none;
-          padding: 9px 18px;
-          border-radius: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
+          border-color: var(--primary-red);
         }
-
-        .btn-action:hover { background: var(--primary-hover); }
-
-        .btn-outline {
-          background: #FFFFFF;
-          color: var(--text-main);
-          border: 1px solid var(--border);
-          padding: 9px 18px;
-          border-radius: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
-        }
-
-        .btn-outline:hover { background: var(--bg); }
       </style>
     </head>
     <body>
 
-      <!-- Left Sidebar Navigation -->
-      <aside class="sidebar">
-        <div>
-          <div class="sidebar-header">
-            <div class="logo">
-              <div class="logo-icon">⚡</div>
-              <span>AXIONIX</span>
-            </div>
-            <span class="brand-subtitle">Smart Mall Admin</span>
-          </div>
-
-          <ul class="nav-list">
-            <li class="nav-item"><a href="#" class="nav-link active"><span class="nav-icon">📊</span> Dashboard</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🏢</span> Mall Overview</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">👥</span> Connected Users</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🏬</span> Store Directory</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🛒</span> Orders Today</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">📅</span> Reservations</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">📈</span> Analytics Engine</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">📣</span> Campaigns</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🎟️</span> Coupons</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">📦</span> Inventory Sync</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">📄</span> Reports & Exports</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🔔</span> Gateway Logs</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">⚙️</span> System Settings</a></li>
-          </ul>
-        </div>
-
-        <div class="sidebar-footer">
-          <div class="user-profile">
-            <div class="user-avatar">MA</div>
-            <div class="user-info">
-              <div class="user-name">Mahima Appaiah</div>
-              <div class="user-role">Mall Administrator</div>
-            </div>
-            <button class="btn-logout" title="Logout" onclick="window.location.href='/portal'">🚪</button>
+      <!-- Top Header Navbar -->
+      <header class="top-navbar">
+        <div class="brand-header">
+          <div class="logo-badge">⚡</div>
+          <div>
+            <div class="brand-name">AXIONIX</div>
+            <span class="brand-sub">RETAIL DASHBOARD</span>
           </div>
         </div>
-      </aside>
 
-      <!-- Main Workspace Container -->
-      <div class="main-wrapper">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" placeholder="Search orders, inventory, or customers...">
+          <span class="cmd-k">⌘K</span>
+        </div>
 
-        <!-- Top Navigation Bar -->
-        <header class="topnav">
-          <div class="search-container">
-            <span class="search-icon">🔍</span>
-            <input type="text" class="search-input" placeholder="Search stores, users, orders, telemetry...">
+        <div class="top-right-actions">
+          <div class="date-pill" id="datePill">📅 Today (Aug 3, 2026)</div>
+          <button class="btn-download-report" onclick="downloadReport()">📥 Download Report</button>
+          <div class="icon-btn" onclick="alert('3 Active System Alerts: 1. Live POS connection active. 2. Zara inventory sync complete. 3. Daily report generated.')">
+            🔔 <span class="notif-badge"></span>
+          </div>
+          <div class="avatar-pill" title="Mahima Appaiah (Store Manager)">MA</div>
+        </div>
+      </header>
+
+      <!-- Main Body Container -->
+      <div class="app-body">
+
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+          <div>
+            <div class="branch-selector">
+              <span class="selector-label">ACTIVE BRANCH</span>
+              <select class="branch-select">
+                <option selected>AXIONIX - Phoenix Marketcity Flagship</option>
+                <option>AXIONIX - Lulu Mall Grand</option>
+                <option>AXIONIX - Shopper Stop Galleria</option>
+              </select>
+            </div>
+
+            <span class="nav-group-label">MAIN NAVIGATION</span>
+            <ul class="sidebar-menu">
+              <li class="menu-item">
+                <a href="#" class="menu-link active">
+                  <div class="link-left"><span class="menu-icon">📊</span> Dashboard</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">🛒</span> Orders</div>
+                  <span class="tag-pill tag-new">7 NEW</span>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">👥</span> Customers</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">📦</span> Inventory</div>
+                  <span class="tag-pill tag-low">LOW</span>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">⭐</span> Customer Feedback</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">🔄</span> Return Product</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">🎟️</span> Coupons</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">📈</span> Analytics</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">📄</span> Reports</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div class="link-left"><span class="menu-icon">❓</span> Help Center</div>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <div class="topnav-actions">
-            <div class="badge-pill">📍 AXIONIX Phoenix Galleria</div>
-            <div class="badge-pill" id="liveClock">📅 Aug 3, 2026 | --:--</div>
-            <div class="badge-pill"><span class="dot-online"></span> Gateway 5G Active</div>
-            <div class="badge-pill" style="cursor:pointer;" onclick="alert('3 System Notifications: 1. Gateway AP-12 bandwidth 185Mbps. 2. Zara inventory sync completed. 3. Daily backup created.')">🔔 3</div>
-          </div>
-        </header>
-
-        <!-- Scrollable Dashboard Content -->
-        <main class="content-body">
-
-          <!-- Welcome Banner -->
-          <div class="welcome-banner">
+          <div class="profile-widget">
+            <div class="profile-avatar">MA</div>
             <div>
-              <h1 class="welcome-title">Welcome back, Mall Administrator</h1>
-              <p class="welcome-sub">AXIONIX Smart Mall Operations & Customer Analytics Console</p>
+              <div class="profile-name">Mahima Appaiah</div>
+              <div class="profile-role">Store & Mall Manager</div>
             </div>
-            <div class="stats-summary-pills">
-              <div class="stat-pill">Occupancy: 84%</div>
-              <div class="stat-pill">AP Gateway: 99.98%</div>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Workspace -->
+        <main class="main-content">
+
+          <!-- Dark Branch Banner Widget -->
+          <div class="branch-banner">
+            <div class="banner-left">
+              <div class="store-icon-box">🏬</div>
+              <div>
+                <div class="banner-tags">
+                  <span class="banner-tag">ACTIVE STORE BRANCH</span>
+                  <span class="pos-online-pill">LIVE POS ONLINE</span>
+                </div>
+                <h2 class="branch-title">Phoenix Marketcity - Malad West Flagship</h2>
+              </div>
+            </div>
+
+            <div class="banner-right">
+              <div class="footfall-info">
+                Total Store Footfall Today: <strong>14,280 visitors</strong>
+              </div>
+              <button class="btn-live-analytics" onclick="fetchLiveStoreData()">Live Analytics</button>
             </div>
           </div>
 
-          <!-- 8 Metric Cards Grid -->
-          <div class="metrics-grid">
-            <!-- Metric 1 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Connected Devices</span>
-                <div class="metric-icon-box">📶</div>
-              </div>
-              <div class="metric-value">1,428</div>
-              <div class="metric-footer">
-                <span class="change-pill">+12.4% vs yesterday</span>
-                <svg width="40" height="16"><path d="M2 14 L12 8 L22 10 L38 2" stroke="#10B981" stroke-width="2" fill="none"/></svg>
+          <!-- 5 Stat Cards Row -->
+          <div class="stat-cards-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-sales">📈</div>
+              <div class="stat-info">
+                <div class="stat-lbl">Sales</div>
+                <div class="stat-num">₹14,07,910</div>
               </div>
             </div>
 
-            <!-- Metric 2 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">New Registrations</span>
-                <div class="metric-icon-box">📝</div>
-              </div>
-              <div class="metric-value">342</div>
-              <div class="metric-footer">
-                <span class="change-pill">+8.2%</span>
-                <svg width="40" height="16"><path d="M2 12 L12 14 L22 6 L38 3" stroke="#10B981" stroke-width="2" fill="none"/></svg>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-orders">🛍️</div>
+              <div class="stat-info">
+                <div class="stat-lbl">Orders</div>
+                <div class="stat-num">3,840</div>
               </div>
             </div>
 
-            <!-- Metric 3 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Orders Today</span>
-                <div class="metric-icon-box">🛒</div>
-              </div>
-              <div class="metric-value">186</div>
-              <div class="metric-footer">
-                <span class="change-pill">+15.3%</span>
-                <svg width="40" height="16"><path d="M2 14 L14 6 L26 10 L38 2" stroke="#10B981" stroke-width="2" fill="none"/></svg>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-products">📦</div>
+              <div class="stat-info">
+                <div class="stat-lbl">Products</div>
+                <div class="stat-num">242</div>
               </div>
             </div>
 
-            <!-- Metric 4 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Reservations</span>
-                <div class="metric-icon-box">📅</div>
-              </div>
-              <div class="metric-value">64</div>
-              <div class="metric-footer">
-                <span class="change-pill">+4.1%</span>
-                <svg width="40" height="16"><path d="M2 10 L14 12 L26 8 L38 4" stroke="#10B981" stroke-width="2" fill="none"/></svg>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-customers">👥</div>
+              <div class="stat-info">
+                <div class="stat-lbl">Customers</div>
+                <div class="stat-num">14</div>
               </div>
             </div>
 
-            <!-- Metric 5 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Store Visits</span>
-                <div class="metric-icon-box">🏬</div>
-              </div>
-              <div class="metric-value">3,890</div>
-              <div class="metric-footer">
-                <span class="change-pill">+18.9%</span>
-                <svg width="40" height="16"><path d="M2 14 L12 9 L24 11 L38 2" stroke="#10B981" stroke-width="2" fill="none"/></svg>
-              </div>
-            </div>
-
-            <!-- Metric 6 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Revenue Generated</span>
-                <div class="metric-icon-box">💰</div>
-              </div>
-              <div class="metric-value">$24,680</div>
-              <div class="metric-footer">
-                <span class="change-pill">+22.1%</span>
-                <svg width="40" height="16"><path d="M2 14 L12 6 L24 8 L38 1" stroke="#10B981" stroke-width="2" fill="none"/></svg>
-              </div>
-            </div>
-
-            <!-- Metric 7 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">Avg Session Time</span>
-                <div class="metric-icon-box">⏱️</div>
-              </div>
-              <div class="metric-value">42m</div>
-              <div class="metric-footer">
-                <span class="change-pill">+3.5%</span>
-                <svg width="40" height="16"><path d="M2 8 L14 10 L26 6 L38 3" stroke="#10B981" stroke-width="2" fill="none"/></svg>
-              </div>
-            </div>
-
-            <!-- Metric 8 -->
-            <div class="metric-card">
-              <div class="metric-header">
-                <span class="metric-title">QR Scans</span>
-                <div class="metric-icon-box">📷</div>
-              </div>
-              <div class="metric-value">912</div>
-              <div class="metric-footer">
-                <span class="change-pill">+27.4%</span>
-                <svg width="40" height="16"><path d="M2 14 L12 8 L24 12 L38 2" stroke="#10B981" stroke-width="2" fill="none"/></svg>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-feedback">⭐</div>
+              <div class="stat-info">
+                <div class="stat-lbl">Overall Feedback</div>
+                <div class="stat-num">4.8 / 5 <span style="font-size:12px; color:var(--text-sub); font-weight:500;">★ (242)</span></div>
               </div>
             </div>
           </div>
 
-          <!-- Charts Row -->
-          <div class="charts-row">
-            <!-- Line Chart -->
-            <div class="chart-card">
-              <h3 class="card-title">
-                <span>Connected WiFi Users Throughout Day</span>
-                <span style="font-size:12px; color:var(--text-sub); font-weight:500;">Hourly Trend</span>
-              </h3>
-              <div class="chart-container">
-                <canvas id="userTrendChart"></canvas>
+          <!-- Analytics & Top Sales Products Row -->
+          <div class="analytics-grid">
+
+            <!-- Orders Status Chart Card -->
+            <div class="content-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3>Orders Status</h3>
+                  <span class="card-sub">Monthly breakdown of sales, orders, and returns</span>
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span> Orders</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#10B981;"></span> Sales</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#F43F5E;"></span> Returns</div>
+                </div>
+              </div>
+
+              <div class="chart-wrapper">
+                <canvas id="ordersChart"></canvas>
               </div>
             </div>
 
-            <!-- Donut Chart -->
-            <div class="chart-card">
-              <h3 class="card-title">
-                <span>Category Distribution</span>
-                <span style="font-size:12px; color:var(--text-sub); font-weight:500;">Visits Share</span>
-              </h3>
-              <div class="chart-container">
-                <canvas id="categoryDonutChart"></canvas>
+            <!-- Top Sales Products Grid -->
+            <div class="content-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3>Top Sales Products</h3>
+                </div>
+                <select class="month-select">
+                  <option>August 2026</option>
+                  <option>July 2026</option>
+                  <option>June 2026</option>
+                </select>
               </div>
-            </div>
-          </div>
 
-          <!-- Section Grid: Store Performance & Activity Feed -->
-          <div class="section-grid">
-
-            <!-- Store Performance Table -->
-            <div class="chart-card">
-              <h3 class="card-title">
-                <span>Store Performance Directory</span>
-                <span style="font-size:12px; color:var(--primary); font-weight:600; cursor:pointer;" onclick="fetchMallDashboardData()">🔄 Refresh</span>
-              </h3>
-
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Store</th>
-                      <th>Floor</th>
-                      <th>Visitors</th>
-                      <th>Orders</th>
-                      <th>Reservations</th>
-                      <th>Conversion</th>
-                      <th>Revenue</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="storeTableBody">
-                    <!-- Populated dynamically via JS API fetch -->
-                    <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-sub);">Loading store directory & analytics...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Recent Customer Activity Feed -->
-            <div class="chart-card">
-              <h3 class="card-title">
-                <span>Recent Customer Activity</span>
-                <span style="font-size:11px; color:var(--success); font-weight:600;">● LIVE FEED</span>
-              </h3>
-
-              <ul class="feed-list" id="activityFeed">
-                <li class="feed-item">
-                  <div class="feed-dot"></div>
-                  <div>
-                    <div class="feed-text"><strong>Mahima</strong> connected to AXIONIX_GUEST_5G</div>
-                    <div class="feed-time">Just now • Ground Floor</div>
+              <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                  <div class="product-thumb">👟</div>
+                  <div class="product-details">
+                    <div class="product-name">Nike Air Max 270</div>
+                    <div class="product-price">₹14,500</div>
+                    <div class="product-offer">VIP 15%</div>
                   </div>
-                </li>
-                <li class="feed-item">
-                  <div class="feed-dot"></div>
-                  <div>
-                    <div class="feed-text"><strong>Alex Chen</strong> scanned QR Code at Nike Store</div>
-                    <div class="feed-time">2 mins ago • Ground Floor</div>
-                  </div>
-                </li>
-                <li class="feed-item">
-                  <div class="feed-dot"></div>
-                  <div>
-                    <div class="feed-text"><strong>Sarah Jenkins</strong> reserved a table at Starbucks</div>
-                    <div class="feed-time">5 mins ago • Ground Floor</div>
-                  </div>
-                </li>
-                <li class="feed-item">
-                  <div class="feed-dot"></div>
-                  <div>
-                    <div class="feed-text"><strong>David K.</strong> ordered 2 Crunchwrap Supremes at Taco Bell</div>
-                    <div class="feed-time">12 mins ago • 1st Floor</div>
-                  </div>
-                </li>
-                <li class="feed-item">
-                  <div class="feed-dot"></div>
-                  <div>
-                    <div class="feed-text"><strong>Elena Rostova</strong> redeemed 20% Off Coupon at Zara</div>
-                    <div class="feed-time">18 mins ago • Ground Floor</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
+                </div>
 
-          </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                  <div class="product-thumb">⌚</div>
+                  <div class="product-details">
+                    <div class="product-name">Rolex Submariner Watch</div>
+                    <div class="product-price">₹9,85,000</div>
+                    <div class="product-offer">Flagship Off 10%</div>
+                  </div>
+                </div>
 
-          <!-- Info Row: Network Health & Campaign Performance -->
-          <div class="info-row">
+                <!-- Product 3 -->
+                <div class="product-card">
+                  <div class="product-thumb">🧥</div>
+                  <div class="product-details">
+                    <div class="product-name">Zara Summer Hoodie</div>
+                    <div class="product-price">₹4,990</div>
+                    <div class="product-offer">Off 20%</div>
+                  </div>
+                </div>
 
-            <!-- Network Health -->
-            <div class="chart-card">
-              <h3 class="card-title">Network Gateway Health</h3>
-              <div class="health-grid">
-                <div class="health-card">
-                  <div class="health-val" style="color:var(--success);">99.98%</div>
-                  <div class="health-lbl">WiFi Uptime</div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                  <div class="product-thumb">💄</div>
+                  <div class="product-details">
+                    <div class="product-name">MAC Powder Lipstick</div>
+                    <div class="product-price">₹2,450</div>
+                    <div class="product-offer">Off 15%</div>
+                  </div>
                 </div>
-                <div class="health-card">
-                  <div class="health-val">185 Mbps</div>
-                  <div class="health-lbl">Average Speed</div>
-                </div>
-                <div class="health-card">
-                  <div class="health-val" style="color:var(--primary);">Active</div>
-                  <div class="health-lbl">Gateway Status</div>
-                </div>
-                <div class="health-card">
-                  <div class="health-val">48 / 48</div>
-                  <div class="health-lbl">Access Points</div>
-                </div>
-                <div class="health-card">
-                  <div class="health-val">0.02%</div>
-                  <div class="health-lbl">Failed Conn.</div>
-                </div>
-              </div>
-            </div>
 
-            <!-- Campaign Performance -->
-            <div class="chart-card">
-              <h3 class="card-title">Active Campaign Performance</h3>
-              <div class="health-grid">
-                <div class="health-card">
-                  <div class="health-val">6 Promos</div>
-                  <div class="health-lbl">Active Campaigns</div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                  <div class="product-thumb">👢</div>
+                  <div class="product-details">
+                    <div class="product-name">Prada Monolith Boots</div>
+                    <div class="product-price">₹98,000</div>
+                    <div class="product-offer">Off 25%</div>
+                  </div>
                 </div>
-                <div class="health-card">
-                  <div class="health-val" style="color:var(--primary);">418</div>
-                  <div class="health-lbl">Coupons Redeemed</div>
-                </div>
-                <div class="health-card">
-                  <div class="health-val">1,250</div>
-                  <div class="health-lbl">Pushes Sent</div>
-                </div>
-                <div class="health-card">
-                  <div class="health-val" style="color:var(--success);">34.2%</div>
-                  <div class="health-lbl">Offer CTR</div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                  <div class="product-thumb">☕</div>
+                  <div class="product-details">
+                    <div class="product-name">Starbucks Coffee Set</div>
+                    <div class="product-price">₹1,850</div>
+                    <div class="product-offer">Off 10%</div>
+                  </div>
                 </div>
               </div>
             </div>
 
           </div>
 
-          <!-- Reports & Export Bar -->
-          <div class="export-bar">
-            <div>
-              <strong style="font-size:14px;">Analytics Reports & Snapshot Exports</strong>
-              <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">Download certified mall performance reports in PDF or CSV formats.</div>
+          <!-- Store Directory Performance Table -->
+          <div class="table-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Store Performance Directory</h3>
+                <span class="card-sub">Real-time mall brand footfall and revenue conversion</span>
+              </div>
+              <button class="btn-view" onclick="fetchLiveStoreData()">🔄 Refresh Live Telemetry</button>
             </div>
-            <div class="export-btns">
-              <button class="btn-outline" onclick="alert('Exporting Daily Executive PDF Report...')">📄 Export PDF</button>
-              <button class="btn-outline" onclick="exportCSV()">📊 Export Excel (CSV)</button>
-              <button class="btn-action" onclick="fetchMallDashboardData()">🔄 Run Telemetry Audit</button>
+
+            <div class="table-responsive">
+              <table class="retail-table">
+                <thead>
+                  <tr>
+                    <th>Store Name</th>
+                    <th>Floor</th>
+                    <th>Visitors Today</th>
+                    <th>Orders</th>
+                    <th>Reservations</th>
+                    <th>Conversion Rate</th>
+                    <th>Revenue Today</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                  <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-sub);">Loading live store telemetry...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
         </main>
       </div>
 
-      <!-- JavaScript for Live Data & Chart Rendering -->
+      <!-- JavaScript for Charts & Telemetry -->
       <script>
-        // Real-time Clock
-        function updateClock() {
-          const now = new Date();
-          const options = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-          document.getElementById('liveClock').innerText = '📅 ' + now.toLocaleDateString('en-US', options);
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // Render Charts using Chart.js
+        // Multi-line Orders Status Chart
         document.addEventListener('DOMContentLoaded', () => {
-          // 1. Line Chart: Connected Users
-          const ctxLine = document.getElementById('userTrendChart').getContext('2d');
-          new Chart(ctxLine, {
+          const ctx = document.getElementById('ordersChart').getContext('2d');
+          
+          const gradSales = ctx.createLinearGradient(0, 0, 0, 300);
+          gradSales.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+          gradSales.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+          const gradOrders = ctx.createLinearGradient(0, 0, 0, 300);
+          gradOrders.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
+          gradOrders.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+          new Chart(ctx, {
             type: 'line',
             data: {
-              labels: ['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM', '8 PM', '10 PM'],
-              datasets: [{
-                label: 'Connected Guest Devices',
-                data: [320, 680, 1140, 1428, 1380, 1290, 950, 480],
-                borderColor: '#2563EB',
-                backgroundColor: 'rgba(37, 99, 235, 0.08)',
-                fill: true,
-                tension: 0.4,
-                borderWidth: 3,
-                pointBackgroundColor: '#2563EB'
-              }]
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+              datasets: [
+                {
+                  label: 'Sales',
+                  data: [2500, 3100, 2000, 1800, 2400, 3200, 3500, 2800, 3000, 4200],
+                  borderColor: '#10B981',
+                  backgroundColor: gradSales,
+                  fill: true,
+                  tension: 0.4,
+                  borderWidth: 3,
+                  pointRadius: 3
+                },
+                {
+                  label: 'Orders',
+                  data: [1200, 1800, 3200, 2100, 1900, 2200, 2800, 2400, 2600, 3100],
+                  borderColor: '#2563EB',
+                  backgroundColor: gradOrders,
+                  fill: true,
+                  tension: 0.4,
+                  borderWidth: 3,
+                  pointRadius: 3
+                },
+                {
+                  label: 'Returns',
+                  data: [300, 400, 450, 380, 420, 390, 410, 350, 400, 480],
+                  borderColor: '#F43F5E',
+                  backgroundColor: 'transparent',
+                  fill: false,
+                  tension: 0.4,
+                  borderWidth: 2,
+                  pointRadius: 2,
+                  borderDash: [5, 5]
+                }
+              ]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
               scales: {
-                y: { grid: { color: '#F1F5F9' } },
+                y: { grid: { color: '#F1F5F9' }, min: 0, max: 6000 },
                 x: { grid: { display: false } }
               }
             }
           });
-
-          // 2. Donut Chart: Category Share
-          const ctxDonut = document.getElementById('categoryDonutChart').getContext('2d');
-          new Chart(ctxDonut, {
-            type: 'doughnut',
-            data: {
-              labels: ['Food & Dining', 'Clothing & Fashion', 'Accessories', 'Entertainment'],
-              datasets: [{
-                data: [36, 30, 19, 15],
-                backgroundColor: ['#2563EB', '#38BDF8', '#F59E0B', '#10B981'],
-                borderWidth: 0
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { position: 'bottom' } },
-              cutout: '70%'
-            }
-          });
         });
 
-        // Fetch Live Dashboard Data from /api/brands and /api/dashboard/mall
-        async function fetchMallDashboardData() {
-          const tbody = document.getElementById('storeTableBody');
-
+        // Fetch Live Store Telemetry from /api/brands
+        async function fetchLiveStoreData() {
+          const tbody = document.getElementById('adminTableBody');
           try {
             const res = await fetch('/api/brands');
-            if (!res.ok) throw new Error('API fetch failed');
+            if (!res.ok) throw new Error('Failed to fetch stores');
             const data = await res.json();
             const brands = data.brands || [];
 
@@ -2320,53 +2378,53 @@ app.get(['/admin', '/admin/dashboard'], (req, res) => {
               return;
             }
 
-            tbody.innerHTML = brands.map((b, i) => {
-              const visitors = Math.floor(b.final_score * 800) + 120;
-              const orders = Math.floor(visitors * 0.18);
-              const reservations = Math.floor(visitors * 0.06);
+            tbody.innerHTML = brands.map(b => {
+              const visitors = Math.floor(b.final_score * 850) + 140;
+              const orders = Math.floor(visitors * 0.19);
+              const reservations = Math.floor(visitors * 0.07);
               const convRate = ((orders / visitors) * 100).toFixed(1) + '%';
-              const revenue = '$' + (orders * 45 + reservations * 30).toLocaleString();
-              const statusClass = b.tier_priority === 1 ? 'badge-active' : 'badge-busy';
-              const statusText = b.tier_priority === 1 ? 'Peak Active' : 'Normal';
+              const revenue = '₹' + (orders * 3400 + reservations * 1200).toLocaleString();
+              const statusClass = b.tier_priority === 1 ? 'status-active' : 'status-busy';
+              const statusText = b.tier_priority === 1 ? 'Peak POS' : 'Active';
 
               return \`
                 <tr>
-                  <td class="store-cell">\${b.name}</td>
+                  <td><strong>\${b.name}</strong></td>
                   <td>\${b.floor} Floor</td>
                   <td>\${visitors}</td>
                   <td>\${orders}</td>
                   <td>\${reservations}</td>
                   <td><strong>\${convRate}</strong></td>
                   <td>\${revenue}</td>
-                  <td><span class="status-badge \${statusClass}">\${statusText}</span></td>
-                  <td><button class="btn-sm" onclick="alert('Store Specs: \${b.name} | Category: \${b.category} | Active Offer: \${b.active_offer || "None"}')">View Details</button></td>
+                  <td><span class="status-pill \${statusClass}">\${statusText}</span></td>
+                  <td><button class="btn-view" onclick="alert('Store Telemetry: \${b.name} | Tier: \${b.tier_priority} | Offer: \${b.active_offer || "Standard Catalog"}')">View Details</button></td>
                 </tr>
               \`;
             }).join('');
-
           } catch (err) {
-            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#EF4444;">❌ Failed to load live database telemetry.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#EF4444;">❌ Database Telemetry Offline</td></tr>';
           }
         }
 
-        function exportCSV() {
-          const csvContent = "data:text/csv;charset=utf-8,Store,Floor,Category,Visitors,Orders,Revenue\\nNike,Ground,Clothing,1420,256,$18400\\nStarbucks,Ground,Food,1280,310,$9200\\nZara,Ground,Clothing,980,140,$11200";
+        function downloadReport() {
+          const csvContent = "data:text/csv;charset=utf-8,Branch,Store,Sales,Orders,Visitors\\nPhoenix Marketcity,Nike,₹145000,256,1420\\nPhoenix Marketcity,Starbucks,₹98500,310,1280\\nPhoenix Marketcity,Zara,₹245000,140,980";
           const encodedUri = encodeURI(csvContent);
           const link = document.createElement("a");
           link.setAttribute("href", encodedUri);
-          link.setAttribute("download", "AXIONIX_Mall_Performance_Report.csv");
+          link.setAttribute("download", "AXIONIX_Retail_Performance_Report.csv");
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
         }
 
-        // Initial Data Fetch
-        fetchMallDashboardData();
+        fetchLiveStoreData();
       </script>
     </body>
     </html>
   `);
 });
+
+// Health check endpoint
 
 // Health check endpoint
 app.get('/health', (req, res) => {
