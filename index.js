@@ -2640,17 +2640,6 @@ app.get(['/admin', '/dashboard'], (req, res) => {
     </body>
     </html>
   `);
-});r)';
-            out.innerText = '❌ Anonymization failed: ' + err.message;
-          }
-        }
-
-        // Initial Load
-        refreshStores();
-      </script>
-    </body>
-    </html>
-  `);
 });
 
 // Health check endpoint
