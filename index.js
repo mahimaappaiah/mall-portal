@@ -1249,7 +1249,15 @@ app.get('/discovery', (req, res) => {
           document.getElementById('qrImage').src = '';
         }
 
-        // Initial fetch on page l// Enterprise Smart Mall Admin Dashboard Web Route (/admin and /dashboard)
+        // Initial fetch on page load
+        fetchBrands('');
+      </script>
+    </body>
+    </html>
+  `);
+});
+
+// Enterprise Smart Mall Admin Dashboard Web Route (/admin and /dashboard)
 app.get(['/admin', '/dashboard'], (req, res) => {
   res.setHeader('Content-Type', 'text/html');
   res.send(`

@@ -6,16 +6,16 @@
     {
       "endpoint": "/api/auth/register",
       "method": "POST",
-      "requestBody": "{\"name\":\"Demonstration User\",\"phone_number\":\"+15559995072\"}",
+      "requestBody": "{\"name\":\"Demonstration User\",\"phone_number\":\"+15559998695\"}",
       "responseStatus": 201,
       "expectedStatus": 201,
-      "sampleResponse": "{\"success\":true,\"user\":{\"id\":22,\"phone_number\":\"+15559995072\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detected\":\"2nd\",\"created_at...",
+      "sampleResponse": "{\"success\":true,\"user\":{\"id\":23,\"phone_number\":\"+15559998695\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detected\":\"2nd\",\"created_at...",
       "result": "PASS"
     },
     {
       "endpoint": "/api/auth/register (Duplicate)",
       "method": "POST",
-      "requestBody": "{\"phone_number\":\"+15559995072\"}",
+      "requestBody": "{\"phone_number\":\"+15559998695\"}",
       "responseStatus": 409,
       "expectedStatus": 409,
       "sampleResponse": "{\"success\":false,\"error\":\"User with this phone_number already exists\"}...",
@@ -24,10 +24,10 @@
     {
       "endpoint": "/api/auth/verify",
       "method": "POST",
-      "requestBody": "{\"phone_number\":\"+15559995072\"}",
+      "requestBody": "{\"phone_number\":\"+15559998695\"}",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "{\"success\":true,\"is_returning\":true,\"user\":{\"id\":22,\"phone_number\":\"+15559995072\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detecte...",
+      "sampleResponse": "{\"success\":true,\"is_returning\":true,\"user\":{\"id\":23,\"phone_number\":\"+15559998695\",\"name\":\"Demonstration User\",\"email\":\"demo@mall.local\",\"floor_detecte...",
       "result": "PASS"
     },
     {
@@ -81,7 +81,7 @@
       "requestBody": "None",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "PNG Image (3559 bytes)",
+      "sampleResponse": "PNG Image (3606 bytes)",
       "result": "PASS"
     },
     {
@@ -90,7 +90,7 @@
       "requestBody": "{\"brand_id\":5,\"item_name\":\"Hoodie\",\"quantity\":1}",
       "responseStatus": 201,
       "expectedStatus": 201,
-      "sampleResponse": "{\"success\":true,\"order_id\":12,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/5/qr?user_phone=%2B15559995072&type=order&item_name=...",
+      "sampleResponse": "{\"success\":true,\"order_id\":13,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/5/qr?user_phone=%2B15559998695&type=order&item_name=...",
       "result": "PASS"
     },
     {
@@ -99,7 +99,7 @@
       "requestBody": "{\"brand_id\":3,\"guest_count\":4}",
       "responseStatus": 201,
       "expectedStatus": 201,
-      "sampleResponse": "{\"success\":true,\"reservation_id\":9,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/3/qr?user_phone=%2B15559995072&type=reservation...",
+      "sampleResponse": "{\"success\":true,\"reservation_id\":10,\"status\":\"saved_locally\",\"qr_url\":\"http://localhost:3000/api/brands/3/qr?user_phone=%2B15559998695&type=reservatio...",
       "result": "PASS"
     },
     {
@@ -117,7 +117,7 @@
       "requestBody": "None",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "{\"orders\":[{\"id\":12,\"brand_id\":5,\"user_phone\":\"+15559995072\",\"user_name\":\"Demonstration User\",\"item_name\":\"Hoodie\",\"quantity\":1,\"instructions\":\"Gift w...",
+      "sampleResponse": "{\"orders\":[{\"id\":13,\"brand_id\":5,\"user_phone\":\"+15559998695\",\"user_name\":\"Demonstration User\",\"item_name\":\"Hoodie\",\"quantity\":1,\"instructions\":\"Gift w...",
       "result": "PASS"
     },
     {
@@ -126,7 +126,7 @@
       "requestBody": "None",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "{\"total_connected\":22,\"total_footfall_today\":63,\"floor_distribution\":{\"Ground\":9,\"1st\":3,\"2nd\":3,\"3rd\":0},\"revenue_today\":350,\"top_trending\":[{\"name\":...",
+      "sampleResponse": "{\"total_connected\":23,\"total_footfall_today\":65,\"floor_distribution\":{\"Ground\":9,\"1st\":3,\"2nd\":3,\"3rd\":0},\"revenue_today\":375,\"top_trending\":[{\"name\":...",
       "result": "PASS"
     },
     {
@@ -135,13 +135,13 @@
       "requestBody": "None",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "{\"brand_stats\":{\"total_orders\":10,\"total_reservations\":0,\"conversion_rate\":18.5,\"peak_hour\":\"2:00 PM - 3:00 PM\"}}...",
+      "sampleResponse": "{\"brand_stats\":{\"total_orders\":11,\"total_reservations\":0,\"conversion_rate\":18.5,\"peak_hour\":\"2:00 PM - 3:00 PM\"}}...",
       "result": "PASS"
     },
     {
       "endpoint": "/api/user/data (GDPR Purge)",
       "method": "DELETE",
-      "requestBody": "{\"phone_number\":\"+15559995072\"}",
+      "requestBody": "{\"phone_number\":\"+15559998695\"}",
       "responseStatus": 200,
       "expectedStatus": 200,
       "sampleResponse": "{\"success\":true,\"message\":\"All personal data purged per GDPR\"}...",
@@ -153,7 +153,7 @@
       "requestBody": "None",
       "responseStatus": 200,
       "expectedStatus": 200,
-      "sampleResponse": "{\"success\":true,\"backup_url\":\"http://localhost:3000/public/backups/backup-2026-08-03T08-26-06-431Z.json\",\"timestamp\":\"2026-08-03T08-26-06-431Z\"}...",
+      "sampleResponse": "{\"success\":true,\"backup_url\":\"http://localhost:3000/public/backups/backup-2026-08-03T08-27-29-114Z.json\",\"timestamp\":\"2026-08-03T08-27-29-114Z\"}...",
       "result": "PASS"
     }
   ]
